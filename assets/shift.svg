@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <!-- A single row of lettering, stretched in a wave across the sheet. -->
+    <g id="type">
+      <path d="M100 48H65V33Q65 24 54 24T43 34Q43 43 55 49L77 61Q101 74 101 101V109Q101 144 53 144T4 107V94H40V110Q40 120 53 120T65 109Q65 99 51 92L30 80Q6 67 6 42V35Q6 0 54 0T100 35Z"/>
+      <path d="M108 2H146V57H172V2H210V142H172V86H146V142H108Z"/>
+      <path d="M219 2H257V142H219Z"/>
+      <path d="M266 2H357V32H304V61H348V90H304V142H266Z"/>
+      <path d="M363 2H469V32H435V142H397V32H363Z"/>
+    </g>
+    <linearGradient id="stock" x2="0" y2="1">
+      <stop stop-color="#be6c11"/>
+      <stop offset=".56" stop-color="#cfac7f"/>
+      <stop offset="1" stop-color="#be6c11"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#stock)"/>
+  <g fill="#1f3123" transform="translate(0 8)">
+    <use href="#type" transform="translate(61 26) scale(1 .09)"/>
+    <use href="#type" transform="translate(55 44) scale(1 .14)"/>
+    <use href="#type" transform="translate(45 69) scale(1 .22)"/>
+    <use href="#type" transform="translate(33 105) scale(1 .35)"/>
+    <use href="#type" transform="translate(30 160) scale(1 .55)"/>
+    <use href="#type" transform="translate(44 244) skewX(12) scale(1 .94)"/>
+    <use href="#type" transform="translate(83 384) scale(1 .50)"/>
+    <use href="#type" transform="translate(96 461) scale(1 .30)"/>
+    <use href="#type" transform="translate(89 509) scale(1 .18)"/>
+    <use href="#type" transform="translate(76 540) scale(1 .11)"/>
+  </g>
+</svg>

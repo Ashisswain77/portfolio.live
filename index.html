@@ -4,11 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Ashis Swain — Creative Developer</title>
-    <meta name="theme-color" content="#0d0c13" />
+    <meta name="theme-color" content="#f0dfc1" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffab73'/%3E%3Cellipse cx='16' cy='16' rx='16' ry='4' transform='rotate(-25 16 16)' fill='none' stroke='%23f9d4b0' stroke-width='2'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f0dfc1'/%3E%3Cpath fill='%231f3123' fill-rule='evenodd' d='M5 29 11 3h10l6 26h-7l-.8-5h-6.4l-.8 5zm8.5-10h5L16 8z'/%3E%3C/svg%3E"
     />
+    <link rel="preload" href="assets/swain-display.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <script defer src="assets/gsap.min.js"></script>
     <script defer src="app.js"></script>
@@ -24,44 +26,24 @@
         <a href="#journey">Journey</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="pill outline" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
     </header>
     <main id="main">
       <section id="home" aria-labelledby="title">
         <div class="intro">
-          <p class="eyebrow">
-            <svg viewBox="0 0 28 28" aria-hidden="true">
-              <path d="M14 0Q15 13 28 14Q15 15 14 28Q13 15 0 14Q13 13 14 0Z" />
-              <path d="M5 5 23 23M5 23 23 5" stroke="currentColor" stroke-width=".9" />
-            </svg>
-            Hello, I’m Ashis Swain
-          </p>
-          <h1 id="title">Creative<br /><em>Developer</em><b>.</b></h1>
-          <p class="mission">
-            I build expressive websites that make [your area of focus] easier to explore.
-          </p>
-          <a class="pill dark" href="#work">View work <span aria-hidden="true">↓</span></a>
-          <a class="more" href="#about">More about me <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="planetarium" aria-hidden="true">
-          <div class="system">
-            <svg viewBox="0 0 1000 600" fill="none" class="paths">
-              <g transform="rotate(-24 500 300)" stroke="currentColor">
-                <ellipse cx="500" cy="300" rx="552" ry="229" stroke-opacity=".4" />
-                <ellipse cx="500" cy="300" rx="595" ry="252" stroke-dasharray="2 9" />
-              </g>
-            </svg>
-            <img class="saturn" src="assets/saturn.webp" alt="" fetchpriority="high" />
-            <img class="moon near" src="assets/moon.webp" alt="" />
-            <img class="moon far" src="assets/moon.webp" alt="" />
-            <i class="flare"></i><i class="flare"></i><i class="flare"></i>
+          <h1 id="title"><span>Ashis</span> <span>Swain</span></h1>
+          <p class="role">Creative <em>Developer</em></p>
+          <img
+            class="headshot"
+            src="assets/ashis.jpg"
+            alt="Ashis Swain in profile"
+            width="1086"
+            height="1448"
+            fetchpriority="high"
+          />
+          <div class="byline">
+            <p>I build expressive websites that make [your area of focus] easier to explore.</p>
+            <a href="#work">View work <span aria-hidden="true">↓</span></a>
           </div>
-        </div>
-        <div class="hero-base">
-          <a href="#work">
-            <span aria-hidden="true">↓</span> Scroll to explore
-          </a>
-          <button id="sky-motion" class="motion-toggle" type="button" hidden>Play motion</button>
         </div>
       </section>
       <section id="work" aria-labelledby="work-title">
@@ -93,15 +75,14 @@
         >
           <div class="deck">
             <button class="art front" aria-label="Open sample project 01">
-              <img src="assets/beat.svg" alt="A silver beat machine on vivid orange" />
+              <img src="assets/beat.svg" alt="A cream drum machine with forest green and orange pads" />
             </button>
             <button class="art right" aria-label="Show sample project 02">
-              <img src="assets/bloom.svg" alt="A black flower on pale gold" />
+              <img src="assets/bloom.svg" alt="Bloom, a forest green book with a cream flower on its cover" />
             </button>
             <button class="art left" aria-label="Show sample project 03">
-              <img src="assets/orbit.svg" alt="A wire sculpture on lavender" />
+              <img src="assets/shift.svg" alt="A typographic poster of the word Shift in motion" />
             </button>
-            <span class="sticker" aria-hidden="true"></span>
           </div>
           <div class="controls">
             <button aria-label="Previous artwork">←</button>
@@ -111,98 +92,33 @@
         </div>
         <div class="grid" id="projects">
           <button class="card" aria-haspopup="dialog">
-            <span class="preview studio" aria-hidden="true">
-              <span class="sleeve"><img src="assets/beat.svg" alt="" /></span>
+            <span class="preview"><img src="assets/beat.svg" alt="" /></span>
+            <span class="caption">
+              <span class="name">Beat machine</span><small>Sample 01 / Sound</small>
             </span>
-            <span class="caption"
-              ><span class="name">Beat machine</span><small>Sample 01 / Sound</small></span
-            >
             <span class="arrow" aria-hidden="true">↗</span>
           </button>
           <button class="card" aria-haspopup="dialog">
-            <span class="preview print" aria-hidden="true">
-              <span class="book"
-                ><em>Bloom</em><img src="assets/bloom.svg" alt="" /><span
-                  >BOTANICAL STUDIES &nbsp; — &nbsp; VOL. 02</span
-                ></span
-              >
+            <span class="preview"><img src="assets/bloom.svg" alt="" /></span>
+            <span class="caption">
+              <span class="name">Botanical studies</span><small>Sample 02 / Print</small>
             </span>
-            <span class="caption"
-              ><span class="name">Botanical studies</span><small>Sample 02 / Print</small></span
-            >
             <span class="arrow" aria-hidden="true">↗</span>
           </button>
           <button class="card" aria-haspopup="dialog">
-            <span class="preview spatial" aria-hidden="true">
-              <span class="screen"
-                ><span>Orbit®</span><img src="assets/orbit.svg" alt="" /><span
-                  >FIG. 03 &nbsp; / &nbsp; GENERATIVE FORMS</span
-                ></span
-              >
+            <span class="preview"><img src="assets/shift.svg" alt="" /></span>
+            <span class="caption">
+              <span class="name">Type in motion</span><small>Sample 03 / Motion</small>
             </span>
-            <span class="caption"
-              ><span class="name">Orbital forms</span><small>Sample 03 / Motion</small></span
-            >
             <span class="arrow" aria-hidden="true">↗</span>
           </button>
         </div>
       </section>
 
       <section id="about" class="split" aria-labelledby="about-title">
-        <div class="portrait" aria-hidden="true">
-          <svg viewBox="0 0 460 400" fill="none">
-            <defs>
-              <linearGradient id="suit" x2=".84" y2="1">
-                <stop stop-color="#fff9df" />
-                <stop offset=".44" stop-color="#f9dfc4" />
-                <stop offset=".72" stop-color="#bdabb7" />
-                <stop offset="1" stop-color="#766e9b" />
-              </linearGradient>
-              <linearGradient id="glass" x2=".27" y2="1">
-                <stop stop-color="#766489" />
-                <stop offset=".25" stop-color="#322942" />
-                <stop offset=".68" stop-color="#151322" />
-                <stop offset="1" stop-color="#433452" />
-              </linearGradient>
-              <path id="shine" d="M0-20Q1-1 17 0Q1 1 0 20Q-1 1-17 0Q-1-1 0-20Z" />
-            </defs>
-            <g stroke="#d8c6ef" stroke-width="1" stroke-opacity=".5">
-              <circle cx="230" cy="200" r="179" stroke-dasharray="2 7" />
-              <circle cx="230" cy="200" r="163" />
-              <ellipse cx="230" cy="200" rx="226" ry="76" transform="rotate(-13 230 200)" />
-            </g>
-            <g fill="#ffe6bc">
-              <use href="#shine" x="62" y="73" />
-              <use href="#shine" x="415" y="250" />
-              <use href="#shine" transform="translate(79 328) scale(.6)" />
-            </g>
-            <g stroke="#171420" stroke-width="4.5" stroke-linejoin="round" fill="url(#suit)">
-              <path d="M351 190V58" stroke="#f5c999" />
-              <circle cx="351" cy="52" r="10" fill="#ff9254" />
-              <rect x="82" y="148" width="296" height="86" rx="22" />
-              <rect x="111" y="138" width="238" height="108" rx="16" fill="#ed9061" />
-              <path d="M138 292V310C138 363 322 363 322 310V292" />
-              <ellipse cx="230" cy="290" rx="94" ry="40" fill="#ec915d" />
-              <circle cx="230" cy="188" r="128" />
-              <path d="M203 67H257L270 91H190Z" stroke-width="2" />
-              <path d="M121 201C121 142 153 118 230 118S339 142 339 201C339 264 292 284 230 284S121 264 121 201Z" fill="url(#glass)" />
-            </g>
-            <g stroke-linecap="round" stroke-linejoin="round">
-              <path d="M141 184Q146 145 203 139" stroke="#ffe1c6" stroke-width="7" />
-              <path d="M247 274Q307 271 324 233" stroke="#c0afff" stroke-width="3" />
-              <path d="M214 220Q230 236 246 220" stroke="#ffdaa5" stroke-width="6" />
-              <path d="M217 293 210 299 217 305M243 293 250 299 243 305M233 291 227 307" stroke="#393349" stroke-width="3" />
-            </g>
-            <g class="pupils" fill="#ffe6bc">
-              <rect x="181" y="181" width="17" height="36" rx="8.5" />
-              <rect x="262" y="181" width="17" height="36" rx="8.5" />
-            </g>
-            <use href="#shine" transform="translate(302 169) scale(.6)" fill="#fff4da" />
-          </svg>
-        </div>
-        <div>
-          <h2 id="about-title">About <em>me</em></h2>
-          <p class="bio">Hi, I’m Ashis Swain, a [role] based in [location].</p>
+        <h2 id="about-title">About <em>me</em></h2>
+        <div class="bio">
+          <p class="intro-line">Hi, I’m <em>Ashis Swain</em>, a [role] based in [location].</p>
           <p>[A short bio about your background, what you like to build and what you’re learning next.]</p>
           <h3>Sample toolkit</h3>
           <ul class="tools">
@@ -215,56 +131,51 @@
         </div>
       </section>
 
-      <section id="journey" aria-labelledby="journey-title">
+      <section id="journey" class="split" aria-labelledby="journey-title">
         <div class="journey-heading">
           <h2 id="journey-title">My <em>journey</em></h2>
-          <button id="journey-motion" class="motion-toggle" type="button" hidden>Play motion</button>
+          <div class="journey-index" aria-hidden="true" hidden>
+            <span></span><span class="index-track"></span><span></span>
+          </div>
         </div>
-        <div class="flight-map">
-          <svg class="flight" aria-hidden="true" fill="none">
-            <path id="course" stroke="#ffd2a2" stroke-linecap="round" stroke-dasharray="2 7" />
-            <g class="ship" stroke="#261a31" stroke-width="1.4" stroke-linejoin="round">
-              <path d="M-13-3Q-26-5-40 0Q-26 5-13 3Z" fill="#ff7949" stroke="none" />
-              <path d="M-15-2-33 0-15 2" fill="#fff8c8" stroke="none" />
-              <path d="M5 0Q-4-18-20-15L-13 0-20 15Q-4 18 5 0Z" fill="#ee7646" />
-              <path d="M-10-6H-17V6H-10" fill="#b6a1d7" />
-              <path d="M-13-7Q7-15 24 0Q7 15-13 7Z" fill="#fff1d5" />
-              <path d="M12-7Q20-4 24 0Q20 4 12 7Z" fill="#ff9153" />
-              <circle cx="2" r="5" fill="#343055" />
-              <circle cx="3" cy="-1" r="1.5" fill="#b7dcff" stroke="none" />
-            </g>
-          </svg>
-          <!-- Replace the bracketed fields with dates, names and a memory from each stage. -->
-          <ol class="milestones" role="list">
-            <li>
-              <div class="world school" aria-hidden="true"></div>
-              <div class="chapter">
-                <small><span>01</span> [Years]</small>
-                <h3>School</h3>
-                <p>[School name]</p>
-                <p>[A subject or moment that sparked my curiosity.]</p>
-              </div>
-            </li>
-            <li>
-              <div class="world college" aria-hidden="true"></div>
-              <div class="chapter">
-                <small><span>02</span> [Years]</small>
-                <h3>College</h3>
-                <p>[Degree] at [College name]</p>
-                <p>[A project or experience that shaped my career plans.]</p>
-              </div>
-            </li>
-            <li>
-              <div class="world career" aria-hidden="true"></div>
-              <div class="chapter">
-                <small><span>03</span> [Years]</small>
-                <h3>Career</h3>
-                <p>[Role] at [Company name]</p>
-                <p>[A professional milestone and the impact of my work.]</p>
-              </div>
-            </li>
-          </ol>
-        </div>
+        <!-- Add or reorder moments here, oldest first. Keep the present entry last. -->
+        <ol class="timeline" role="list">
+          <li>
+            <small>[Year]</small>
+            <h3>Where it began</h3>
+            <p>[A place I grew up in and a memory that still feels like home.]</p>
+          </li>
+          <li>
+            <small>[Year]</small>
+            <h3>A day at school</h3>
+            <p>[A lesson, a teacher or a conversation I still remember.]</p>
+          </li>
+          <li>
+            <small>[Year]</small>
+            <h3>A new interest</h3>
+            <p>[Something I tried for the first time and why I kept at it.]</p>
+          </li>
+          <li>
+            <small>[Year]</small>
+            <h3>Starting college</h3>
+            <p>[Where I studied and what drew me to my field.]</p>
+          </li>
+          <li>
+            <small>[Year]</small>
+            <h3>A turning point</h3>
+            <p>[A decision, a project or a setback that changed my plans.]</p>
+          </li>
+          <li>
+            <small>[Year]</small>
+            <h3>My first day at work</h3>
+            <p>[My first role and a moment that stayed with me.]</p>
+          </li>
+          <li aria-current="step">
+            <small>Present</small>
+            <h3>Where I am now</h3>
+            <p>[What I’m working on today and what I want to explore next.]</p>
+          </li>
+        </ol>
       </section>
 
       <section id="contact" class="split" aria-labelledby="contact-title">
@@ -274,16 +185,6 @@
           <span id="address">hello@example.com</span>
           <button id="copy" type="button" aria-live="polite">Copy email</button>
           <small>Placeholder address</small>
-          <svg class="signal" viewBox="0 0 410 118" fill="none" aria-hidden="true">
-            <path d="M0 96Q99 88 138 45T161 21C134 25 109 98 232 74Q284 64 350 35"
-              stroke="currentColor" stroke-dasharray="3 6" stroke-linecap="round" />
-            <path d="M348 29 405 5 378 60 370 39Z" stroke="#ffb687" stroke-width="2" />
-            <path d="M369 40 405 5 377 46Z" fill="#ffb687" />
-            <g fill="currentColor">
-              <path d="M293 10Q294 24 307 25Q294 26 293 40Q292 26 279 25Q292 24 293 10Z" />
-              <circle cx="61" cy="42" r="2" /><circle cx="343" cy="92" r="2.5" />
-            </g>
-          </svg>
         </div>
         <form id="message" action="mailto:hello@example.com" method="post" enctype="text/plain">
           <label class="field"
@@ -305,7 +206,7 @@
             <textarea name="note" placeholder=" " rows="4" maxlength="1200" required></textarea
             ><span>Your message</span></label
           >
-          <button id="draft" class="pill dark" type="submit">
+          <button id="draft" type="submit">
             Open email draft <span aria-hidden="true">↗</span>
           </button>
         </form>
@@ -313,25 +214,6 @@
     </main>
     <footer id="footer">
       <div class="footer-inner">
-        <div class="signature-meta">
-          <span>
-            <svg width="28" height="22" viewBox="0 0 36 26" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 6 2 13 9 20 M21 2 15 24 M27 6 34 13 27 20" />
-            </svg>
-            © <span id="year"></span>
-          </span>
-          <button id="footer-motion" class="motion-toggle" type="button" hidden>Play motion</button>
-        </div>
-        <div class="signature">
-          <canvas class="orbits" aria-hidden="true"></canvas>
-          <p class="wordmark">
-            <span>Ash<span class="nova">i<svg viewBox="0 0 100 100" aria-hidden="true">
-              <path d="M50 0C56 36 64 44 100 50C64 56 56 64 50 100C44 64 36 56 0 50C36 44 44 36 50 0Z" />
-            </svg></span>s</span>
-            <em>Swain</em>
-          </p>
-        </div>
         <div class="footer-base">
           <!-- Bootstrap Icons 1.13.1 · see assets/bootstrap-icons-LICENSE.txt -->
           <span id="new-tab" hidden>Opens in a new tab</span>
@@ -385,12 +267,7 @@
               </a>
             </li>
           </ul>
-          <ul class="shortcuts" aria-label="Portfolio shortcuts">
-            <li><a href="#work">Work</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#journey">Journey</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
+          <small>© <span id="year"></span> Ashis Swain</small>
           <a class="return" href="#home">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>

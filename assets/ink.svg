@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 560" preserveAspectRatio="none">
+  <defs>
+    <path id="ink" d="M-160 315
+      C-10 352 108 398 268 430
+      S518 512 370 572
+      S71 643 -160 665 Z
+      M1570 86
+      C1360 48 1329 95 1246 131
+      C1102 206 841 77 572 147
+      C364 201 356 288 527 349
+      C719 417 1118 430 847 592
+      L785 700 H1570 Z" />
+    <filter id="wash" x="-40%" y="-60%" width="180%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="64" />
+    </filter>
+    <filter id="edge" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+  </defs>
+  <rect width="1440" height="560" fill="white"/>
+  <use href="#ink" filter="url(#wash)" opacity=".62" />
+  <use href="#ink" filter="url(#edge)" />
+</svg>
