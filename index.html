@@ -1,70 +1,364 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>My Portfolio — Starter</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="assets/gsap.min.js"></script>
-  <script defer src="app.js"></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header>
-  <a class="brand" href="#home"><span class="spark" aria-hidden="true"></span>My Portfolio</a>
-  <nav aria-label="Main">
-    <a href="#home" aria-current="location">Home</a>
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <a class="pill outline" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
-</header>
-<main id="main">
-  <section id="home" aria-labelledby="title">
-    <div class="intro">
-      <p class="eyebrow"><i></i> Hello, I’m [Your Name]</p>
-      <h1 id="title">Creative<br><em>Developer</em><b>.</b></h1>
-      <p class="mission">[Sample mission] I build expressive websites that make complex ideas easy to explore.</p>
-      <a class="pill dark" href="#work">View work <span aria-hidden="true">↓</span></a>
-      <a class="more" href="#about">More about me <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Sample artwork">
-      <div class="deck">
-        <button class="art front" aria-label="Open sample project 01"><img src="assets/beat.svg" alt="A silver beat machine on vivid orange"></button>
-        <button class="art right" aria-label="Show sample project 02"><img src="assets/bloom.svg" alt="A black flower on lime"></button>
-        <button class="art left" aria-label="Show sample project 03"><img src="assets/orbit.svg" alt="A wire sculpture on lavender"></button>
-        <svg class="doodle" viewBox="0 0 155 95" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 20C12 74 102 106 91 51C85 18 36 58 83 72Q118 81 148 31M124 39L149 28L152 53"/></svg>
-        <span class="spark sticker" aria-hidden="true"></span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My Portfolio — Starter</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23ff5824' stroke-width='7' d='M1 12L31 20M5 27L27 5M12 1L20 31'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="assets/gsap.min.js"></script>
+    <script defer src="lab.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="#home"><span class="spark" aria-hidden="true"></span>My Portfolio</a>
+      <nav aria-label="Main">
+        <span class="indicator" aria-hidden="true"></span>
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#lab">Lab</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="pill outline" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="main">
+      <section id="home" aria-labelledby="title">
+        <div class="intro">
+          <p class="eyebrow"><i></i> Hello, I’m [Your Name]</p>
+          <h1 id="title">Creative<br /><em>Developer</em><b>.</b></h1>
+          <p class="mission">
+            I build expressive websites that make [your area of focus] easier to explore.
+          </p>
+          <a class="pill dark" href="#work">View work <span aria-hidden="true">↓</span></a>
+          <a class="more" href="#about">More about me <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Sample artwork">
+          <div class="deck">
+            <button class="art front" aria-label="Open sample project 01">
+              <img src="assets/beat.svg" alt="A silver beat machine on vivid orange" />
+            </button>
+            <button class="art right" aria-label="Show sample project 02">
+              <img src="assets/bloom.svg" alt="A black flower on lime" />
+            </button>
+            <button class="art left" aria-label="Show sample project 03">
+              <img src="assets/orbit.svg" alt="A wire sculpture on lavender" />
+            </button>
+            <svg
+              class="doodle"
+              viewBox="0 0 155 95"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 20C12 74 102 106 91 51C85 18 36 58 83 72Q118 81 148 31M124 39L149 28L152 53" />
+            </svg>
+            <span class="spark sticker" aria-hidden="true"></span>
+          </div>
+          <div class="controls">
+            <button aria-label="Previous artwork">←</button>
+            <span aria-live="polite" aria-atomic="true">01 / 03</span>
+            <button aria-label="Next artwork">→</button>
+          </div>
+        </div>
+      </section>
+      <section id="work" aria-labelledby="work-title">
+        <div class="heading">
+          <h2 id="work-title">Selected <em>work</em></h2>
+          <div class="switcher" role="group" aria-label="Project view">
+            <button aria-pressed="true" aria-controls="projects">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z" /></svg
+              >Grid
+            </button>
+            <button aria-pressed="false" aria-controls="projects">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 2h16M0 8h16M0 14h16" /></svg>List
+            </button>
+          </div>
+        </div>
+        <div class="grid" id="projects">
+          <button class="card" aria-haspopup="dialog">
+            <span class="preview studio" aria-hidden="true">
+              <span class="sleeve"><img src="assets/beat.svg" alt="" /></span>
+            </span>
+            <span class="caption"
+              ><span class="name">Beat machine</span><small>Sample 01 / Sound</small></span
+            >
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="card" aria-haspopup="dialog">
+            <span class="preview print" aria-hidden="true">
+              <span class="book"
+                ><em>Bloom</em><img src="assets/bloom.svg" alt="" /><span
+                  >BOTANICAL STUDIES &nbsp; — &nbsp; VOL. 02</span
+                ></span
+              >
+            </span>
+            <span class="caption"
+              ><span class="name">Botanical studies</span><small>Sample 02 / Print</small></span
+            >
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="card" aria-haspopup="dialog">
+            <span class="preview spatial" aria-hidden="true">
+              <span class="screen"
+                ><span>Orbit®</span><img src="assets/orbit.svg" alt="" /><span
+                  >FIG. 03 &nbsp; / &nbsp; GENERATIVE FORMS</span
+                ></span
+              >
+            </span>
+            <span class="caption"
+              ><span class="name">Orbital forms</span><small>Sample 03 / Motion</small></span
+            >
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="process" aria-labelledby="process-title">
+        <div class="heading">
+          <h2 id="process-title">How I <em>work</em></h2>
+          <small>Sample process</small>
+        </div>
+        <div class="split steps">
+          <div class="poster" aria-hidden="true">
+            <svg viewBox="0 0 480 360" class="current">
+              <path
+                d="M42 180Q240 -64 438 180Q240 424 42 180Z"
+                fill="#fffdf4"
+                stroke="currentColor"
+                stroke-width="5"
+              />
+              <circle cx="240" cy="180" r="121" />
+              <circle cx="240" cy="180" r="74" fill="#ff5824" />
+              <circle cx="240" cy="180" r="39" />
+              <path
+                d="M286 66Q286 120 235 130Q286 134 286 192Q291 134 344 130Q291 120 286 66"
+                fill="white"
+              />
+            </svg>
+            <svg viewBox="0 0 480 360">
+              <g stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+                <path d="M64 220L240 132L416 220V236L240 324L64 236Z" />
+                <path d="M64 220L240 132L416 220L240 308Z" fill="#b5aeff" />
+                <path d="M64 168L240 80L416 168V184L240 272L64 184Z" />
+                <path d="M64 168L240 80L416 168L240 256Z" fill="#d2f85b" />
+                <path d="M64 116L240 28L416 116V132L240 220L64 132Z" />
+                <path d="M64 116L240 28L416 116L240 204Z" fill="#fffdf4" />
+              </g>
+              <ellipse cx="240" cy="116" rx="75" ry="37" />
+            </svg>
+            <svg viewBox="0 0 480 360">
+              <g fill="none" stroke="currentColor" stroke-width="39" stroke-linejoin="round">
+                <path d="M161 89L64 180L161 271M319 89L416 180L319 271" />
+                <path d="M278 38L202 322" stroke="#ff5824" />
+              </g>
+            </svg>
+            <svg viewBox="0 0 480 360">
+              <path d="M240 15Q245 168 420 180Q245 192 240 345Q235 192 60 180Q235 168 240 15Z" />
+              <path d="M355 15Q355 65 415 70Q355 75 355 125Q350 75 295 70Q350 65 355 15Z" fill="#d2f85b" />
+              <path
+                d="M122 198Q122 262 194 266Q125 270 122 334Q122 270 50 266Q122 262 122 198Z"
+                fill="#ff5824"
+              />
+            </svg>
+            <small>Fig. <span>01</span> / 04</small>
+          </div>
+          <div class="sequence">
+            <div>
+              <h3>
+                <button aria-controls="discover" aria-expanded="true"><small>01</small>Discover</button>
+              </h3>
+              <p id="discover">
+                Start with the people who will use the site. What do they need to do, and where do they get
+                stuck?
+              </p>
+            </div>
+            <div>
+              <h3>
+                <button aria-controls="design" aria-expanded="false"><small>02</small>Design</button>
+              </h3>
+              <p id="design" hidden>
+                Sketch a few routes through the content. Try the strongest layout with real words, images
+                and a working prototype.
+              </p>
+            </div>
+            <div>
+              <h3>
+                <button aria-controls="develop" aria-expanded="false"><small>03</small>Develop</button>
+              </h3>
+              <p id="develop" hidden>
+                Build the core interaction with semantic HTML. Add responsive layouts, keyboard controls and
+                motion where it helps.
+              </p>
+            </div>
+            <div>
+              <h3>
+                <button aria-controls="refine" aria-expanded="false"><small>04</small>Refine</button>
+              </h3>
+              <p id="refine" hidden>
+                Watch someone try the page. Fix the moments that cause hesitation, then check speed and
+                accessibility on different devices.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lab" aria-labelledby="lab-title">
+        <div class="lab-inner">
+          <div class="lab-intro">
+            <h2 id="lab-title">Motion <em>lab</em></h2>
+            <p>Twist a loop of light. Change the number of strands or switch the palette.</p>
+          </div>
+          <div class="stage">
+            <canvas role="img" aria-label="A twisting sculpture made of colored loops"></canvas>
+            <button class="pill" id="play" type="button">Play</button>
+          </div>
+          <div class="settings">
+            <label for="twist">Twist <span aria-hidden="true">45</span></label>
+            <input id="twist" type="range" value="45" />
+            <label for="density">Strands <span aria-hidden="true">74</span></label>
+            <input id="density" type="range" min="20" max="100" value="74" />
+            <div class="colors" role="group" aria-label="Color palette">
+              Palette
+              <button aria-label="Sunset" aria-pressed="true"></button>
+              <button aria-label="Lagoon" aria-pressed="false"></button>
+              <button aria-label="Orchid" aria-pressed="false"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="split" aria-labelledby="about-title">
+        <div class="portrait" aria-hidden="true">
+          <svg viewBox="0 0 400 340">
+            <circle cx="200" cy="170" r="134" fill="#ff5824" stroke="currentColor" stroke-width="5" />
+            <g fill="white" stroke="currentColor" stroke-width="5">
+              <ellipse cx="162" cy="141" rx="31" ry="43" />
+              <ellipse cx="238" cy="141" rx="31" ry="43" />
+            </g>
+            <g class="pupils">
+              <ellipse cx="162" cy="141" rx="14" ry="23" />
+              <ellipse cx="238" cy="141" rx="14" ry="23" />
+            </g>
+            <path
+              d="M125 203Q200 304 275 203M109 213L138 194M261 194L291 213"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="7"
+              stroke-linecap="round"
+            />
+          </svg>
+          <em>[Your Name]</em>
+          <span class="spark"></span>
+        </div>
+        <div>
+          <h2 id="about-title">About <em>me</em></h2>
+          <p class="bio">Hi, I’m [Your Name], a [role] based in [location].</p>
+          <p>[A short bio about your background, what you like to build and what you’re learning next.]</p>
+          <h3>Sample toolkit</h3>
+          <ul class="tools">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>GSAP</li>
+            <li>Canvas</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact" class="split" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Let’s <em>talk</em></h2>
+          <p>Have a project in mind? Write a note and open it in your email app.</p>
+          <span id="address">hello@example.com</span>
+          <button id="copy" type="button" aria-live="polite">Copy email</button>
+          <small>Placeholder address</small>
+        </div>
+        <form id="message" action="mailto:hello@example.com" method="post" enctype="text/plain">
+          <label class="field"
+            ><input name="sender" autocomplete="name" placeholder=" " maxlength="80" required /><span
+              >Your name</span
+            ></label
+          >
+          <label class="field"
+            ><input
+              type="email"
+              name="reply"
+              autocomplete="email"
+              placeholder=" "
+              maxlength="160"
+              required
+            /><span>Your email</span></label
+          >
+          <label class="field">
+            <textarea name="note" placeholder=" " rows="4" maxlength="1200" required></textarea
+            ><span>Your message</span></label
+          >
+          <button id="draft" class="pill dark" type="submit">
+            Open email draft <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+      </section>
+    </main>
+    <footer id="footer">
+      <div class="footer-inner">
+        <div class="signature">
+          <p class="wordmark">
+            <span>Ashis</span>
+            <em>Swain<svg class="swash" viewBox="0 0 500 66" aria-hidden="true">
+              <path
+                d="M5 46C102 15 351 -4 476 12C523 19 325 21 252 55C282 47 321 43 355 44"
+                stroke="currentColor" stroke-width="5" stroke-linecap="round"
+                stroke-linejoin="round" fill="none" pathLength="1"
+              />
+            </svg></em>
+          </p>
+          <button class="stamp" type="button" aria-label="Change color of footer" title="Change footer color">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <path id="stamp-ring" d="M30 100a70 70 0 1 1 140 0a70 70 0 1 1 -140 0" />
+              </defs>
+              <circle cx="100" cy="100" r="82" fill="var(--paper)" stroke="var(--paper)"
+                pathLength="20" stroke-linecap="round" stroke-width="32" stroke-dasharray="0 1" />
+              <g fill="currentColor">
+                <text id="stamp-type"><textPath href="#stamp-ring" startOffset="25%">CHANGE COLOR</textPath></text>
+                <use href="#stamp-type" transform="rotate(180 100 100)" />
+                <circle cx="24" cy="100" r="4" />
+                <circle cx="176" cy="100" r="4" />
+                <ellipse cx="80" cy="84" rx="8.5" ry="20" />
+                <ellipse class="wink" cx="120" cy="84" rx="8.5" ry="20" />
+                <path d="M49 113C67 158 133 158 151 113M43 116L55 110M145 110L157 116"
+                  stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round" />
+              </g>
+            </svg>
+          </button>
+        </div>
+        <div class="footer-base">
+          <span>© <span id="year"></span> Ashis Swain</span>
+          <ul aria-label="Portfolio shortcuts">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#lab">Motion lab</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <a class="return" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
       </div>
-      <div class="controls">
-        <button aria-label="Previous artwork">←</button>
-        <span aria-live="polite" aria-atomic="true">01 / 03</span>
-        <button aria-label="Next artwork">→</button>
-      </div>
-    </div>
-  </section>
-  <section id="work">
-    <div class="heading"><h2>Selected <em>work</em></h2><span class="tag">Placeholder projects</span></div>
-    <div class="grid"></div>
-  </section>
-  <section id="about" class="split">
-    <h2>About <em>me</em></h2>
-    <p>[Your bio] Introduce yourself here. Describe the problems you like to solve, the tools you reach for and what you want to learn next.</p>
-  </section>
-  <section id="contact" class="split">
-    <h2>Let’s <em>talk</em></h2>
-    <div>
-      <p>Contact preview · Replace the placeholder address before publishing.</p>
-      <label><textarea placeholder=" " rows="4"></textarea><span>Your message</span></label>
-      <a id="draft" class="pill dark" href="mailto:hello@example.com">Open email draft <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-</main>
-<footer>My Portfolio <a href="#home">Back to top ↑</a></footer>
-<dialog aria-labelledby="case-title">
-  <form method="dialog"><button aria-label="Close case study" autofocus>×</button></form>
-  <div id="detail"></div>
-</dialog>
-</body>
+    </footer>
+    <dialog aria-labelledby="case-title">
+      <form method="dialog"><button aria-label="Close case study" autofocus>×</button></form>
+      <div id="detail"></div>
+    </dialog>
+  </body>
 </html>
