@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#cfac7f"/>
+  <circle cx="300" cy="256" r="188" fill="#1f3123"/>
+  <g stroke="#f0dfc1" stroke-width="13" stroke-linecap="round">
+    <path d="M147 245v22"/>
+    <path d="M164 231v50"/>
+    <path d="M181 218v76"/>
+    <path d="M198 239v34"/>
+    <path d="M215 210v92"/>
+    <path d="M232 178v156"/>
+    <path d="M249 208v96"/>
+    <path d="M266 232v48"/>
+    <path d="M283 201v110"/>
+    <path d="M300 157v198"/>
+    <path d="M317 215v82"/>
+    <path d="M334 234v44"/>
+    <path d="M351 196v120"/>
+    <path d="M368 175v162"/>
+    <path d="M385 227v58"/>
+    <path d="M402 210v92"/>
+    <path d="M419 229v54"/>
+    <path d="M436 241v30"/>
+    <path d="M453 249v14"/>
+  </g>
+  <circle cx="300" cy="388" r="30" fill="#be6c11"/>
+  <path fill="#f0dfc1" d="M293 375v26l20-13z"/>
+  <text x="300" y="535" fill="#1f3123" font-family="Georgia,serif" font-size="76" letter-spacing="-4" text-anchor="middle">SpeechEngine</text>
+</svg>

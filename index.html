@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Ashis Swain — Creative Developer</title>
+    <title>Ashis Swain — Full-stack Developer</title>
     <meta name="theme-color" content="#f0dfc1" />
     <link
       rel="icon"
@@ -12,8 +12,10 @@
     <link rel="preload" href="assets/swain-display.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="off-clock.css" />
     <script defer src="assets/gsap.min.js"></script>
     <script defer src="app.js"></script>
+    <script defer src="off-clock.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +33,7 @@
       <section id="home" aria-labelledby="title">
         <div class="intro">
           <h1 id="title"><span>Ashis</span> <span>Swain</span></h1>
-          <p class="role">Creative <em>Developer</em></p>
+          <p class="role">Full-stack <em>Developer</em></p>
           <img
             class="headshot"
             src="assets/ashis.jpg"
@@ -41,7 +43,7 @@
             fetchpriority="high"
           />
           <div class="byline">
-            <p>I build expressive websites that make [your area of focus] easier to explore.</p>
+            <p>I build web apps for listening to text, tracking spending and tailoring résumés.</p>
             <a href="#work">View work <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -71,17 +73,17 @@
           hidden
           role="region"
           aria-roledescription="carousel"
-          aria-label="Sample artwork"
+          aria-label="Project artwork"
         >
           <div class="deck">
-            <button class="art front" aria-label="Open sample project 01">
-              <img src="assets/beat.svg" alt="A cream drum machine with forest green and orange pads" />
+            <button class="art front" aria-label="Open project 01">
+              <img src="assets/speech.svg" alt="SpeechEngine audio waveform" />
             </button>
-            <button class="art right" aria-label="Show sample project 02">
-              <img src="assets/bloom.svg" alt="Bloom, a forest green book with a cream flower on its cover" />
+            <button class="art right" aria-label="Show project 02">
+              <img src="assets/spend.svg" alt="SpendWise monthly budget chart" />
             </button>
-            <button class="art left" aria-label="Show sample project 03">
-              <img src="assets/shift.svg" alt="A typographic poster of the word Shift in motion" />
+            <button class="art left" aria-label="Show project 03">
+              <img src="assets/resume.svg" alt="Resumind résumé review illustration" />
             </button>
           </div>
           <div class="controls">
@@ -92,23 +94,23 @@
         </div>
         <div class="grid" id="projects">
           <button class="card" aria-haspopup="dialog">
-            <span class="preview"><img src="assets/beat.svg" alt="" /></span>
+            <span class="preview"><img src="assets/speech.svg" alt="" /></span>
             <span class="caption">
-              <span class="name">Beat machine</span><small>Sample 01 / Sound</small>
+              <span class="name">SpeechEngine</span><small>01 / Text to speech</small>
             </span>
             <span class="arrow" aria-hidden="true">↗</span>
           </button>
           <button class="card" aria-haspopup="dialog">
-            <span class="preview"><img src="assets/bloom.svg" alt="" /></span>
+            <span class="preview"><img src="assets/spend.svg" alt="" /></span>
             <span class="caption">
-              <span class="name">Botanical studies</span><small>Sample 02 / Print</small>
+              <span class="name">SpendWise</span><small>02 / Personal finance</small>
             </span>
             <span class="arrow" aria-hidden="true">↗</span>
           </button>
           <button class="card" aria-haspopup="dialog">
-            <span class="preview"><img src="assets/shift.svg" alt="" /></span>
+            <span class="preview"><img src="assets/resume.svg" alt="" /></span>
             <span class="caption">
-              <span class="name">Type in motion</span><small>Sample 03 / Motion</small>
+              <span class="name">Resumind</span><small>03 / AI résumé review</small>
             </span>
             <span class="arrow" aria-hidden="true">↗</span>
           </button>
@@ -118,16 +120,79 @@
       <section id="about" class="split" aria-labelledby="about-title">
         <h2 id="about-title">About <em>me</em></h2>
         <div class="bio">
-          <p class="intro-line">Hi, I’m <em>Ashis Swain</em>, a [role] based in [location].</p>
-          <p>[A short bio about your background, what you like to build and what you’re learning next.]</p>
-          <h3>Sample toolkit</h3>
+          <p class="intro-line">Hi, I’m <em>Ashis Swain</em>, a full-stack developer based in Bhubaneswar, India.</p>
+          <p>I studied Computer Science at Silicon University. A race condition got me curious about distributed systems. I still sketch out what happens when two requests arrive at the same time.</p>
+          <p>I’m SAP certified in back-end development with ABAP Cloud. Lately, I’ve been exploring AI agents and system design through my <a href="https://github.com/Ashisswain77?tab=stars">GitHub stars</a>.</p>
+          <h3>My toolkit</h3>
           <ul class="tools">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>GSAP</li>
-            <li>Canvas</li>
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Node.js</li>
+            <li>PostgreSQL</li>
           </ul>
+          <a class="personal-link" href="#off-the-clock" hidden>Off the clock ↓</a>
+        </div>
+
+        <div id="off-the-clock" role="region" aria-labelledby="off-title" hidden>
+          <div class="off-heading">
+            <h3 id="off-title">Off the <em>clock</em></h3>
+            <p>Sample collection · Personal picks coming soon</p>
+          </div>
+          <div class="listening">
+            <h4>On repeat</h4>
+            <div class="record-picker" role="group" aria-label="Choose a record by genre"></div>
+            <button class="record-stage" type="button">
+              <span class="action-label">Next record. Current sleeve — </span>
+              <span class="platter"><span class="disc"></span></span>
+              <span class="sleeve"></span>
+            </button>
+            <div class="track-row">
+              <button id="preview-track" type="button">Play sample</button>
+              <div aria-live="polite" aria-atomic="true">
+                <strong id="track"></strong>
+                <small id="artist"></small>
+              </div>
+            </div>
+            <p id="record-note"></p>
+            <a id="spotify" hidden>Listen on Spotify ↗</a>
+          </div>
+          <div class="currently">
+            <h4>Currently</h4>
+            <dl></dl>
+          </div>
+
+          <div class="cinema">
+            <div class="row-title">
+              <h4>Cinema I swear by</h4>
+              <div class="reel-controls">
+                <button type="button" aria-label="Previous poster" aria-controls="posters">←</button>
+                <button type="button" aria-label="Next poster" aria-controls="posters">→</button>
+              </div>
+            </div>
+            <div id="posters" role="group" aria-label="Film and TV reviews"></div>
+          </div>
+
+          <div class="library">
+            <h4>My bookshelf</h4>
+            <div class="shelf" role="group" aria-label="Open a book"></div>
+            <button type="button" class="reading" aria-haspopup="dialog"></button>
+          </div>
+          <div class="nerd">
+            <h4>Nerd corner</h4>
+            <div class="souvenirs" role="group" aria-label="Explore the collection"></div>
+            <button type="button" class="shuffle">Random nerd fact <span aria-hidden="true">↻</span></button>
+            <p class="trivia" aria-live="polite"></p>
+          </div>
+
+          <div class="diary">
+            <div class="row-title">
+              <h4>Photo diary</h4>
+              <button type="button" id="reset-prints">Reset prints</button>
+            </div>
+            <p id="print-tip">Open a print to read its caption. Drag or use arrow keys to rearrange.</p>
+            <div class="prints" role="group" aria-label="Sample prints" aria-describedby="print-tip"></div>
+          </div>
         </div>
       </section>
 
@@ -141,39 +206,74 @@
         <!-- Add or reorder moments here, oldest first. Keep the present entry last. -->
         <ol class="timeline" role="list">
           <li>
-            <small>[Year]</small>
-            <h3>Where it began</h3>
-            <p>[A place I grew up in and a memory that still feels like home.]</p>
+            <small>Apr 2015</small>
+            <h3>DAV Public School</h3>
+            <p>I attended DAV Public School from April 2015 to August 2020. Python was one of the skills I picked up there.</p>
           </li>
           <li>
-            <small>[Year]</small>
-            <h3>A day at school</h3>
-            <p>[A lesson, a teacher or a conversation I still remember.]</p>
+            <small>Apr 2020</small>
+            <h3>Secondary school certificate</h3>
+            <p>I completed my SSC at Guidance English Medium School, where I studied from March 2019 to April 2020.</p>
           </li>
           <li>
-            <small>[Year]</small>
-            <h3>A new interest</h3>
-            <p>[Something I tried for the first time and why I kept at it.]</p>
+            <small>2022</small>
+            <h3>Starting at Silicon University</h3>
+            <p>I began my B.Tech in Computer Science in Bhubaneswar, with a focus on mathematics and statistics.</p>
           </li>
           <li>
-            <small>[Year]</small>
-            <h3>Starting college</h3>
-            <p>[Where I studied and what drew me to my field.]</p>
+            <small>2024</small>
+            <h3>Google Cloud Arcade</h3>
+            <p>I reached the Premium Plus milestone in Season 2 of Google Cloud Arcade by working through cloud computing challenges.</p>
           </li>
           <li>
-            <small>[Year]</small>
-            <h3>A turning point</h3>
-            <p>[A decision, a project or a setback that changed my plans.]</p>
+            <small>Internship</small>
+            <h3>Viden EduTech</h3>
+            <p>I migrated a health insurance platform to React, Next.js and TypeScript during my frontend internship. The work included rendering pages on the server.</p>
           </li>
           <li>
-            <small>[Year]</small>
-            <h3>My first day at work</h3>
-            <p>[My first role and a moment that stayed with me.]</p>
+            <small>Aug 2025</small>
+            <h3>A second look at résumés</h3>
+            <p>I built Resumind to compare a résumé with a specific job description and suggest changes for that role.</p>
+          </li>
+          <li>
+            <small>Jan 2026</small>
+            <h3>Making a tech quiz</h3>
+            <p>I put together quizzes on programming languages and other technical topics using the MERN stack.</p>
+          </li>
+          <li>
+            <small>Mar 2026</small>
+            <h3>ShadowGuard</h3>
+            <p>For my final-year project, I worked on an AWS security tool that ranks risks so people can decide what to fix first.</p>
+          </li>
+          <li>
+            <small>May 2026</small>
+            <h3>SAP certification</h3>
+            <p>I earned the SAP Certified Associate credential in back-end development with ABAP Cloud.</p>
+          </li>
+          <li>
+            <small>2026</small>
+            <h3>Graduation</h3>
+            <p>I graduated from Silicon University with a B.Tech in Computer Science.</p>
+          </li>
+          <li>
+            <small>Jul 2026</small>
+            <h3>Practicing in Java</h3>
+            <p>I started keeping my NeetCode solutions on GitHub to track my work on data structures and algorithms.</p>
+          </li>
+          <li>
+            <small>Sep 2026</small>
+            <h3>Giving text a voice</h3>
+            <p>With SpeechEngine, I worked on the path from choosing a voice and language to replaying a saved recording.</p>
+          </li>
+          <li>
+            <small>Oct 2026</small>
+            <h3>Following the money</h3>
+            <p>I built SpendWise to show how everyday transactions add up against a monthly budget.</p>
           </li>
           <li aria-current="step">
             <small>Present</small>
-            <h3>Where I am now</h3>
-            <p>[What I’m working on today and what I want to explore next.]</p>
+            <h3>What I’m exploring</h3>
+            <p>I’m studying how applications scale and how AI systems can retrieve relevant information before answering a question.</p>
           </li>
         </ol>
       </section>
@@ -182,11 +282,10 @@
         <div>
           <h2 id="contact-title">Let’s <em>talk</em></h2>
           <p>Have a project in mind? Write a note and open it in your email app.</p>
-          <span id="address">hello@example.com</span>
+          <span id="address">ashisswainofficial77@gmail.com</span>
           <button id="copy" type="button" aria-live="polite">Copy email</button>
-          <small>Placeholder address</small>
         </div>
-        <form id="message" action="mailto:hello@example.com" method="post" enctype="text/plain">
+        <form id="message" action="mailto:ashisswainofficial77@gmail.com" method="post" enctype="text/plain">
           <label class="field"
             ><input name="sender" autocomplete="name" placeholder=" " maxlength="80" required /><span
               >Your name</span
@@ -275,6 +374,23 @@
     <dialog aria-labelledby="case-title">
       <form method="dialog"><button aria-label="Close case study" autofocus>×</button></form>
       <div id="detail"></div>
+    </dialog>
+    <dialog id="keepsake" aria-labelledby="item-title">
+      <form method="dialog"><button aria-label="Close detail" autofocus>×</button></form>
+      <small id="item-type"></small>
+      <div class="item-view">
+        <div id="item-art" aria-hidden="true"></div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="item-title"></h2>
+          <p id="item-meta"></p>
+          <p id="item-note"></p>
+        </div>
+      </div>
+      <div class="item-controls">
+        <button type="button" aria-label="Previous item">←</button>
+        <small id="item-count"></small>
+        <button type="button" aria-label="Next item">→</button>
+      </div>
     </dialog>
   </body>
 </html>

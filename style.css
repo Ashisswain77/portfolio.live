@@ -415,6 +415,13 @@ dialog button {
   color: var(--ink);
   margin-bottom: 28px;
 }
+.bio p + p {
+  margin-top: 1em;
+}
+.bio a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .bio h3 {
   margin: clamp(36px, 4.5vw, 72px) 0 14px;
   font-size: 15px;
@@ -469,7 +476,7 @@ dialog button {
   transition: transform 0.3s;
 }
 .timeline {
-  --trail: clamp(76px, 7vw, 110px);
+  --trail: clamp(92px, 7vw, 110px);
   --space: clamp(24px, 2.4vw, 42px);
   --size: clamp(26px, 2.65vw, 42px);
   --node: calc(var(--size) * 0.57);
@@ -562,6 +569,7 @@ section#contact {
   max-width: 33ch;
 }
 #address {
+  overflow-wrap: anywhere;
   font-weight: 650;
   margin-right: 14px;
   letter-spacing: -0.025em;

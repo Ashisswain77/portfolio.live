@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#be6c11"/>
+  <g transform="rotate(-9 300 256)">
+    <rect x="165" y="80" width="270" height="350" fill="#1f3123"/>
+    <rect x="156" y="70" width="270" height="350" fill="#f0dfc1"/>
+    <circle cx="225" cy="139" r="34" fill="#cfac7f"/>
+    <path stroke="#1f3123" stroke-width="12" d="M282 126h104m-104 25h66M194 216h192m-192 32h168m-168 32h192m-192 32h110m-110 32h86"/>
+  </g>
+  <circle cx="405" cy="343" r="75" fill="#1f3123"/>
+  <path stroke="#f0dfc1" fill="none" stroke-width="14" d="M366 340l28 28 51-55"/>
+  <text x="300" y="535" fill="#1f3123" font-family="Georgia,serif" font-size="76" letter-spacing="-4" text-anchor="middle">Resumind</text>
+</svg>

@@ -1,41 +1,44 @@
 const all = selector => [...document.querySelectorAll(selector)];
 const one = selector => document.querySelector(selector);
 const art = all('.art');
-const dialog = one('dialog');
+const dialog = one('dialog[aria-labelledby="case-title"]');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const number = index => String(index + 1).padStart(2, '0');
 const animate = () => motion.matches && window.gsap;
 const cards = all('.card');
 
-// Replace the prompts and empty URLs with real case study information.
 const projects = [
   {
-    stack: '[List the audio and interface tools]',
-    challenge: '[What made timing or playback difficult?]',
-    learning: '[How did testing change the controls?]',
+    stack: 'React, Node.js, Express, Supabase and PostgreSQL',
+    challenge: 'How can someone listen to a passage again without generating the audio twice?',
+    learning: 'Voice and language choices shape the first listen. Private history and favorites make the next one easier.',
+    live: 'https://speechengine-six.vercel.app/',
+    github: 'https://github.com/Ashisswain77/Speech-Engine',
   },
   {
-    stack: '[List the design and publishing tools]',
-    challenge: '[How did you organize the collection?]',
-    learning: '[What helped visitors find a specific item?]',
+    stack: 'React, Express, MongoDB and Clerk',
+    challenge: 'How can a person see what a single transaction means for their monthly budget and savings goals?',
+    learning: 'The same ledger can show individual purchases and progress toward a goal. Clerk authentication keeps each person’s records separate.',
+    live: 'https://spendwise-three-zeta.vercel.app/',
+    github: 'https://github.com/Ashisswain77/spendwise',
   },
   {
-    stack: '[List the graphics and rendering tools]',
-    challenge: '[What limited performance on smaller devices?]',
-    learning: '[Which rendering trade-offs worked best?]',
+    stack: 'TypeScript, React Router and Puter.js',
+    challenge: 'How can applicants tell which parts of their résumé need attention for a specific job?',
+    learning: 'An applicant tracking system score gives a starting point. Suggestions tied to the job description give the applicant something concrete to revise.',
+    live: 'https://ai-resume-analyzer-mocha.vercel.app/',
+    github: 'https://github.com/Ashisswain77/AI-Resume-Analyzer',
   },
 ].map((project, index) => ({
   ...project,
   title: cards[index].querySelector('.name').textContent,
-  live: '',
-  github: '',
   image: art[index].querySelector('img'),
 }));
 
 function openCase(project) {
   const detail = one('#detail');
   detail.innerHTML = `
-    <small>Case study · Placeholder</small>
+    <small>Case study</small>
     <h2 id="case-title">${project.title}</h2>
     <img alt="${project.image.alt}" src="${project.image.src}">
     <h3>Stack</h3><p>${project.stack}</p>
@@ -46,9 +49,9 @@ function openCase(project) {
     ['Live site', project.live],
     ['GitHub', project.github],
   ]) {
-    const item = document.createElement(url ? 'a' : 'span');
-    if (url) item.href = url;
-    item.textContent = text + (url ? ' ↗' : ' · Add URL');
+    const item = document.createElement('a');
+    item.href = url;
+    item.textContent = text + ' ↗';
     detail.querySelector('.links').append(item);
   }
   dialog.showModal();
@@ -70,7 +73,7 @@ function show(index) {
     button.className = 'art ' + position;
     button.setAttribute(
       'aria-label',
-      (active === i ? 'Open sample case study, ' : 'Show artwork, ') + projects[i].title
+      (active === i ? 'Open case study, ' : 'Show artwork, ') + projects[i].title
     );
     button.setAttribute('aria-haspopup', active === i ? 'dialog' : 'false');
   });
@@ -266,7 +269,7 @@ if (window.gsap) {
         context.reveal(target);
       });
     });
-    all('.preview, section h2, .bio, .timeline li').forEach(element => {
+    all('.preview, section h2, .bio, #off-the-clock > div, .timeline li').forEach(element => {
       observer.observe(element);
     });
     return () => observer.disconnect();
