@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" font-family="Arial,sans-serif" fill="#181818">
+<rect width="600" height="600" fill="#ff5925"/>
+<defs>
+<linearGradient id="body" x2=".75" y2="1"><stop stop-color="white"/><stop offset=".55" stop-color="#eae9df"/><stop offset="1" stop-color="#babbb5"/></linearGradient>
+<linearGradient id="knob" x2=".6" y2="1"><stop stop-color="#575655"/><stop offset="1" stop-color="#171817"/></linearGradient>
+<filter id="shadow" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="10" dy="20" stdDeviation="14" flood-opacity=".42"/></filter>
+<filter id="small"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-opacity=".6"/></filter>
+<g id="dial"><circle r="24" fill="#111"/><circle r="20" cy="-4" fill="url(#knob)" stroke="#555"/><path d="M0 -23v9" stroke="white" stroke-width="3"/></g>
+</defs>
+<g transform="rotate(-14 300 300)">
+<path d="M213 130C212 10 430 86 403 -105" stroke="#151515" fill="none" stroke-width="13"/>
+<rect x="202" y="84" width="22" height="55" rx="4"/>
+<g filter="url(#shadow)">
+<rect x="118" y="128" width="364" height="381" rx="24" fill="#77756f"/>
+<rect x="118" y="116" width="364" height="381" rx="24" fill="url(#body)" stroke="#fff"/>
+</g>
+<text x="142" y="155" font-size="21" font-weight="bold" letter-spacing="-1">BEAT / 01</text>
+<rect x="300" y="136" width="4" height="21" rx="2"/>
+<rect x="308" y="136" width="4" height="21" rx="2"/>
+<rect x="316" y="136" width="4" height="21" rx="2"/>
+<rect x="324" y="136" width="4" height="21" rx="2"/>
+<rect x="332" y="136" width="4" height="21" rx="2"/>
+<rect x="340" y="136" width="4" height="21" rx="2"/>
+<rect x="348" y="136" width="4" height="21" rx="2"/>
+<rect x="356" y="136" width="4" height="21" rx="2"/>
+<rect x="364" y="136" width="4" height="21" rx="2"/>
+<rect x="372" y="136" width="4" height="21" rx="2"/>
+<rect x="380" y="136" width="4" height="21" rx="2"/>
+<rect x="388" y="136" width="4" height="21" rx="2"/>
+<rect x="396" y="136" width="4" height="21" rx="2"/>
+<rect x="404" y="136" width="4" height="21" rx="2"/>
+<rect x="412" y="136" width="4" height="21" rx="2"/>
+<rect x="420" y="136" width="4" height="21" rx="2"/>
+<rect x="428" y="136" width="4" height="21" rx="2"/>
+<rect x="436" y="136" width="4" height="21" rx="2"/>
+<rect x="444" y="136" width="4" height="21" rx="2"/>
+<rect x="452" y="136" width="4" height="21" rx="2"/>
+<rect x="141" y="176" width="166" height="82" rx="7"/>
+<text x="152" y="198" font-size="12" fill="#ff632a" font-family="monospace">120 BPM     04:04</text>
+<path stroke="#ff632a" stroke-width="2" d="M154 225v2
+M157 205v42
+M160 218v16
+M163 211v30
+M166 215v22
+M169 219v14
+M172 219v14
+M175 225v2
+M178 223v6
+M181 223v6
+M184 215v22
+M187 217v18
+M190 214v24
+M193 208v36
+M196 218v16
+M199 204v44
+M202 224v4
+M205 207v38
+M208 217v18
+M211 214v24
+M214 217v18
+M217 222v8
+M220 223v6
+M223 225v2
+M226 218v16
+M229 222v8
+M232 213v26
+M235 214v24
+M238 213v26
+M241 207v38
+M244 220v12
+M247 205v42
+M250 222v8
+M253 209v34
+M256 218v16
+M259 218v16
+M262 220v12
+M265 224v4
+M268 222v8
+M271 225v2
+M274 214v24
+M277 220v12
+M280 211v30
+M283 211v30
+M286 214v24
+M289 206v40
+M292 221v10
+M295 206v40"/>
+<g filter="url(#small)"><use href="#dial" transform="translate(355 217) rotate(-50)"/><use href="#dial" transform="translate(430 217) rotate(25)"/></g>
+<g font-size="9" text-anchor="middle" font-weight="bold"><text x="355" y="256">FILTER</text><text x="430" y="256">LEVEL</text></g>
+<path d="M141 273H459" stroke="#999"/>
+<g transform="translate(143 288)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="#fbfaf1" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="black" font-size="11">01</text></g>
+<g transform="translate(208 288)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="#fbfaf1" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="black" font-size="11">02</text></g>
+<g transform="translate(273 288)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="url(#knob)" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">03</text></g>
+<g transform="translate(338 288)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="url(#knob)" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">04</text></g>
+<g transform="translate(403 288)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="#ff5620" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">●</text></g>
+<g transform="translate(143 351)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="url(#knob)" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">05</text></g>
+<g transform="translate(208 351)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="url(#knob)" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">06</text></g>
+<g transform="translate(273 351)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="url(#knob)" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">07</text></g>
+<g transform="translate(338 351)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="url(#knob)" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">08</text></g>
+<g transform="translate(403 351)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="#ff5620" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">■</text></g>
+<g transform="translate(143 414)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="url(#knob)" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">09</text></g>
+<g transform="translate(208 414)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="url(#knob)" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">10</text></g>
+<g transform="translate(273 414)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="url(#knob)" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">11</text></g>
+<g transform="translate(338 414)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="url(#knob)" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">12</text></g>
+<g transform="translate(403 414)">
+<rect width="56" height="57" rx="9" fill="#292927"/>
+<rect width="54" x="1" y="-2" height="54" rx="8" fill="#ff5620" stroke="#666" stroke-width=".6" filter="url(#small)"/>
+<text x="9" y="17" fill="white" font-size="11">▶</text></g>
+</g>
+</svg>

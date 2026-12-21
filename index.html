@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Portfolio — Starter</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/gsap.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="#home"><span class="spark" aria-hidden="true"></span>My Portfolio</a>
+  <nav aria-label="Main">
+    <a href="#home" aria-current="location">Home</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="pill outline" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+  <section id="home" aria-labelledby="title">
+    <div class="intro">
+      <p class="eyebrow"><i></i> Hello, I’m [Your Name]</p>
+      <h1 id="title">Creative<br><em>Developer</em><b>.</b></h1>
+      <p class="mission">[Sample mission] I build expressive websites that make complex ideas easy to explore.</p>
+      <a class="pill dark" href="#work">View work <span aria-hidden="true">↓</span></a>
+      <a class="more" href="#about">More about me <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Sample artwork">
+      <div class="deck">
+        <button class="art front" aria-label="Open sample project 01"><img src="assets/beat.svg" alt="A silver beat machine on vivid orange"></button>
+        <button class="art right" aria-label="Show sample project 02"><img src="assets/bloom.svg" alt="A black flower on lime"></button>
+        <button class="art left" aria-label="Show sample project 03"><img src="assets/orbit.svg" alt="A wire sculpture on lavender"></button>
+        <svg class="doodle" viewBox="0 0 155 95" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 20C12 74 102 106 91 51C85 18 36 58 83 72Q118 81 148 31M124 39L149 28L152 53"/></svg>
+        <span class="spark sticker" aria-hidden="true"></span>
+      </div>
+      <div class="controls">
+        <button aria-label="Previous artwork">←</button>
+        <span aria-live="polite" aria-atomic="true">01 / 03</span>
+        <button aria-label="Next artwork">→</button>
+      </div>
+    </div>
+  </section>
+  <section id="work">
+    <div class="heading"><h2>Selected <em>work</em></h2><span class="tag">Placeholder projects</span></div>
+    <div class="grid"></div>
+  </section>
+  <section id="about" class="split">
+    <h2>About <em>me</em></h2>
+    <p>[Your bio] Introduce yourself here. Describe the problems you like to solve, the tools you reach for and what you want to learn next.</p>
+  </section>
+  <section id="contact" class="split">
+    <h2>Let’s <em>talk</em></h2>
+    <div>
+      <p>Contact preview · Replace the placeholder address before publishing.</p>
+      <label><textarea placeholder=" " rows="4"></textarea><span>Your message</span></label>
+      <a id="draft" class="pill dark" href="mailto:hello@example.com">Open email draft <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer>My Portfolio <a href="#home">Back to top ↑</a></footer>
+<dialog aria-labelledby="case-title">
+  <form method="dialog"><button aria-label="Close case study" autofocus>×</button></form>
+  <div id="detail"></div>
+</dialog>
+</body>
+</html>
