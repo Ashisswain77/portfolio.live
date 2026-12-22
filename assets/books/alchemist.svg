@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="cloth" x2=".1" y2="1">
+      <stop stop-color="#cf372a"/><stop offset=".5" stop-color="#ef561f"/><stop offset="1" stop-color="#b62421"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#ffe072"/><stop offset=".85" stop-color="#ffbb29"/><stop offset="1" stop-color="#ed7b1b"/>
+    </radialGradient>
+    <g id="ray" stroke="#ffcc50" fill="#ffcc50">
+      <path d="M0 -132 Q-10 -148 0 -166 T0 -204" fill="none" stroke-width="2"/>
+      <path d="M0 -136l-5 -19 5 5 5 -5zM0 -193l-4 -9 4 -10 4 10z"/>
+      <circle cy="-182" r="2.2"/>
+      <path d="M0 -132l0 -43" stroke-dasharray="1 6" transform="rotate(5)"/>
+    </g>
+    <g id="rays">
+      <use href="#ray"/><use href="#ray" transform="rotate(10)"/>
+      <use href="#ray" transform="rotate(20)"/><use href="#ray" transform="rotate(30)"/>
+      <use href="#ray" transform="rotate(40)"/><use href="#ray" transform="rotate(50)"/>
+      <use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(70)"/>
+      <use href="#ray" transform="rotate(80)"/>
+    </g>
+    <g id="corner" fill="#ffc445">
+      <path d="M32 31l16 8 6 12 14 -8 -8 14 11 9 -13 -3 -1 12 -6 -18 -14 2 7 -10z"/>
+      <circle cx="76" cy="36" r="3"/><circle cx="37" cy="80" r="3"/>
+      <path d="M92 32h73l-12 4h-39l-8 5z"/>
+    </g>
+    <clipPath id="inset"><path d="M30 27H370V521H30Z"/></clipPath>
+  </defs>
+  <rect width="400" height="600" fill="url(#cloth)"/>
+  <g fill="none" stroke="#ffc147">
+    <rect x="20" y="17" width="362" height="565" stroke-width="3"/>
+    <rect x="26" y="23" width="350" height="553"/>
+  </g>
+  <use href="#corner"/><use href="#corner" transform="translate(400 0) scale(-1 1)"/>
+  <g clip-path="url(#inset)">
+    <g transform="translate(200 272)">
+      <use href="#rays"/><use href="#rays" transform="rotate(90)"/>
+      <use href="#rays" transform="rotate(180)"/><use href="#rays" transform="rotate(270)"/>
+      <circle r="134" fill="url(#sun)" stroke="#891e16" stroke-width="3"/>
+      <g fill="none">
+        <circle r="138" stroke="#ffd85e" stroke-width="3" stroke-dasharray="2 5"/>
+        <circle r="125" stroke="#b14516" stroke-width="2"/>
+        <circle r="118" stroke="#db621a" stroke-width="5" stroke-dasharray="2 4"/>
+      </g>
+      <path d="M-72 68l29 -31 24 22 25 -29 30 32 14 -15 24 21z" fill="#b44616"/>
+      <path d="M6 30l-8 30 38 2zM-43 37l-6 25 30 -3zM50 47l-2 18 26 3z" fill="#e57718"/>
+      <path d="M-77 73q42 -11 81 0t76 -4q-37 20 -79 10t-78 -6" fill="#9b3b16"/>
+      <path d="M-12 -76l10 -3 2 -14 3 14 10 3 -10 3 -3 14 -2 -14z" fill="#9c3718"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold">
+    <text x="200" y="249" font-size="23" letter-spacing="4" fill="#451e0e">THE</text>
+    <text x="200" y="292" font-size="50" textLength="289" lengthAdjust="spacingAndGlyphs" fill="#321b10" stroke="#ffbb29" stroke-width="7" paint-order="stroke">ALCHEMIST</text>
+    <text x="200" y="553" font-size="30" letter-spacing="1" textLength="283" lengthAdjust="spacingAndGlyphs" fill="#ffdb69">PAULO COELHO</text>
+  </g>
+  <path d="M78 504H177l23 -8 23 8H322M104 510h192" fill="none" stroke="#ffc949" stroke-width="2"/>
+</svg>

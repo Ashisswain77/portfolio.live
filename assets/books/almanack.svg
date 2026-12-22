@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#fbf9f0"/>
+  <rect width="30" height="600" fill="#344531"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#22251e">
+    <g font-size="39" letter-spacing="5" fill="#605f58">
+      <text x="53" y="153">THE</text>
+      <text x="53" y="219" textLength="321" lengthAdjust="spacingAndGlyphs">ALMANACK</text>
+      <text x="53" y="285">OF</text>
+    </g>
+    <g font-size="45" font-weight="bold" letter-spacing="5">
+      <text x="53" y="355">NAVAL</text>
+      <text x="53" y="423" textLength="308" lengthAdjust="spacingAndGlyphs">RAVIKANT</text>
+    </g>
+    <path d="M54 469h83" stroke="#696858" stroke-width="2"/>
+    <text x="53" y="532" font-size="18" letter-spacing="2">ERIC JORGENSON</text>
+  </g>
+</svg>

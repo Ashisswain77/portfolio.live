@@ -1,0 +1,23 @@
+{
+  "name": "ashis-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "npm run check && npm run build:books && npm run build:styles",
+    "check": "tsc --noEmit --strict --jsx react-jsx --target es2020 --module esnext --moduleResolution bundler --skipLibCheck bookshelf/Bookshelf.tsx",
+    "build:books": "esbuild bookshelf/Bookshelf.tsx --bundle --minify --jsx=automatic --target=es2020 --outfile=assets/bookshelf.js",
+    "build:styles": "tailwindcss -i bookshelf/bookshelf.css -o assets/bookshelf.css --minify"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.27.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.0"
+  }
+}

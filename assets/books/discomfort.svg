@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#f5e8d0"/>
+  <g fill="none" stroke="#be904e">
+    <rect x="23" y="23" width="354" height="554"/>
+    <circle cx="200" cy="100" r="44"/><circle cx="200" cy="100" r="32"/>
+    <circle cx="200" cy="100" r="20"/><circle cx="200" cy="100" r="8"/>
+    <path d="M58 100H342M200 100L245 51m-16 0h16v16M58 472h284"/>
+    <circle cx="242" cy="55" r="4" fill="#be904e"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#292218" text-anchor="middle">
+    <text x="200" y="216" font-size="50">The</text>
+    <text x="200" y="282" font-size="65" textLength="328" lengthAdjust="spacingAndGlyphs">Discomfort</text>
+    <text x="200" y="348" font-size="76">Zone</text>
+    <text x="200" y="534" font-size="38">Farrah Storr</text>
+  </g>
+  <path d="M190 412l10 -16 10 16 -10 16z" fill="#ae7840"/>
+</svg>

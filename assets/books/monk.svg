@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="sunset" x2="0" y2="1">
+      <stop stop-color="#edb467"/><stop offset="1" stop-color="#c16a24"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sunset)"/>
+  <g fill="none" stroke="#633115">
+    <path d="M38 65h128m68 0h128M46 71h106m96 0h106"/>
+    <path d="M200 74q-15 -11 0 -27 15 16 0 27zm0 0q-21 2 -24 -17 20 1 24 17zm0 0q21 2 24 -17 -20 1 -24 17z" stroke-width="2"/>
+  </g>
+  <g fill="#3b2111" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text x="200" y="155" font-size="62" textLength="300" lengthAdjust="spacingAndGlyphs">The Monk</text>
+    <text x="200" y="220" font-size="63" textLength="294" lengthAdjust="spacingAndGlyphs">Who Sold</text>
+    <text x="200" y="285" font-size="63" textLength="313" lengthAdjust="spacingAndGlyphs">His Ferrari</text>
+    <text x="200" y="551" font-size="38" letter-spacing="1" textLength="314" lengthAdjust="spacingAndGlyphs">ROBIN SHARMA</text>
+  </g>
+  <circle cx="205" cy="392" r="56" fill="#f9ce87"/>
+  <path d="M0 424l38 -40 28 27 66 -70 51 44 35 -20 16 21 56 -68 76 74 34 -23v92H0Z" fill="#ae5e24"/>
+  <path d="M95 381l37 -40 51 44 -42 -24 6 19 -17 -27zM241 377l49 -59 45 44 -42 -24 6 20 -11 -24z" fill="#ffdd99"/>
+  <path d="M0 403l84 33 69 -27 35 14 66 -32 55 19 91 -54v145H0Z" fill="#884220"/>
+  <path d="M0 434q86 -4 151 27t249 -34v79H0Z" fill="#5f2d18"/>
+</svg>

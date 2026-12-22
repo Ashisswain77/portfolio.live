@@ -13,12 +13,14 @@
     <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="off-clock.css" />
+    <link rel="stylesheet" href="assets/bookshelf.css" />
     <link rel="stylesheet" href="journey.css" />
     <script defer src="assets/gsap.min.js"></script>
     <script defer src="assets/Draggable.min.js"></script>
     <script defer src="assets/InertiaPlugin.min.js"></script>
     <script defer src="app.js"></script>
     <script defer src="off-clock.js"></script>
+    <script defer src="assets/bookshelf.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -287,13 +289,9 @@
           </div>
 
           <div class="library" id="bookshelf" role="region" aria-labelledby="bookshelf-title">
-            <h4 id="bookshelf-title">My <em>bookshelf</em></h4>
-            <p>These books helped me become a better person.</p>
-            <div class="book-views" role="group" aria-label="Bookshelf view">
-              <button type="button" aria-controls="books" aria-pressed="true">Spines</button>
-              <button type="button" aria-controls="books" aria-pressed="false">Covers</button>
-            </div>
-            <div id="books" class="shelf" role="group" aria-label="Completed books"></div>
+            <h4 id="bookshelf-title">My bookshelf</h4>
+            <p>These books helped me become a better person and shapes my decision making and thinking capabilities</p>
+            <div id="book-deck"></div>
           </div>
         </div>
       </section>

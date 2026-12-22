@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <title>The Metamorphosis by Franz Kafka</title>
+  <defs>
+    <radialGradient id="paper" cx=".48" cy=".4" r=".76">
+      <stop stop-color="#faecd0"/>
+      <stop offset=".8" stop-color="#e7cba2"/>
+      <stop offset="1" stop-color="#c49668"/>
+    </radialGradient>
+    <radialGradient id="shell" cx=".47" cy=".38" r=".64">
+      <stop stop-color="#c18b4b"/>
+      <stop offset=".53" stop-color="#825322"/>
+      <stop offset=".88" stop-color="#472e1b"/>
+      <stop offset="1" stop-color="#25190e"/>
+    </radialGradient>
+    <pattern id="etch" patternUnits="userSpaceOnUse" width="5" height="6" patternTransform="rotate(28)">
+      <path d="M1 0v6" stroke="#251a10" stroke-width="1.5"/>
+      <path d="M3 0v4" stroke="#e5be7f" stroke-width=".8"/>
+    </pattern>
+    <path id="wing" d="M199 288C185 290 162 288 150 282C124 311 125 412 165 448Q182 464 199 455Z"/>
+    <g id="half" stroke="#2a1d11" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Segmented antenna, foreleg, middle leg and hind leg. -->
+      <g fill="none">
+        <path d="M182 226Q157 203 144 180L125 172" stroke-width="3.4"/>
+        <path d="M144 180Q119 163 92 168" stroke-width="4" stroke-dasharray="1.5 3"/>
+      </g>
+      <g fill="#5e3a1b" stroke-width="2.3">
+        <path d="M166 270Q136 258 126 245Q120 242 120 235L104 193L111 198L117 215L120 212L124 227L130 229L130 239L153 252Z"/>
+        <path d="M148 314L112 311L83 330L75 333L77 328L67 332L69 327L55 331L61 324L94 311L103 304L114 302L143 304Z"/>
+        <path d="M146 373Q125 376 106 395L97 429L90 434L92 437L83 453L76 460L76 455L67 461L78 443L77 436L82 437L92 403Q95 389 105 385L136 359Z"/>
+      </g>
+      <g fill="none" stroke-width="2.4">
+        <path d="M105 197L99 183L87 178M99 183L98 176M58 328L47 338L39 338M47 338L44 344M75 454L58 473L47 473M58 473L55 480"/>
+        <path d="M125 236L111 204M118 307L87 316M102 393L84 439" stroke="#f3ca85" stroke-width="1.2"/>
+      </g>
+      <use href="#wing" fill="url(#shell)" stroke-width="4"/>
+      <use href="#wing" fill="url(#etch)"/>
+      <g fill="none" stroke-width="1.8">
+        <path d="M154 294C130 347 147 424 174 446M164 294C143 336 155 421 181 450M173 294C158 341 168 430 187 450M182 294C172 346 183 437 192 451M190 294Q185 371 196 453"/>
+        <path d="M151 302C137 344 145 400 162 426M168 300Q153 352 179 432M177 302Q168 376 186 435M194 308V432" stroke="#f2cc86" stroke-dasharray="1 4"/>
+      </g>
+      <path d="M167 271Q175 246 191 240M154 272Q163 250 182 242" fill="none" stroke="#e1ad66" stroke-width="2"/>
+      <ellipse cx="176" cy="229" rx="6" ry="10" fill="#21160e" stroke-width="2"/>
+      <circle cx="175" cy="225" r="2" fill="#e6ba70" stroke="none"/>
+    </g>
+  </defs>
+
+  <path fill="url(#paper)" d="M0 0h400v600H0z"/>
+  <g fill="none" stroke="#865727" stroke-width="1.3" opacity=".62">
+    <path d="M18 56V18H57M343 18H382V56M18 544V582H57M343 582H382V544"/>
+    <path d="M117 61H54M283 61H346M110 509H182M218 509H290"/>
+    <path d="M194 509l6-5 6 5-6 5z" fill="#865727"/>
+  </g>
+  <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="#312316">
+    <text x="200" y="76" font-size="44" font-style="italic">The</text>
+    <text x="200" y="131" font-size="48" textLength="355" lengthAdjust="spacingAndGlyphs">Metamorphosis</text>
+    <text x="200" y="562" font-size="39" letter-spacing="1">Franz Kafka</text>
+  </g>
+  <g fill="url(#shell)" stroke="#2a1d11" stroke-width="3">
+    <path d="M184 219L186 202L194 214H206L214 202L216 219Q232 232 217 247H183Q168 232 184 219Z"/>
+    <path d="M149 280Q149 262 174 242Q200 230 226 242Q251 262 251 280Q200 303 149 280Z"/>
+    <path d="M157 276Q200 293 243 276Q231 248 200 242Q169 248 157 276Z" fill="url(#etch)" stroke-width="1.5"/>
+  </g>
+  <use href="#half"/>
+  <use href="#half" transform="translate(400) scale(-1 1)"/>
+  <path d="M189 290L200 310L211 290Z" fill="#2a1d11" stroke="#d9ae69" stroke-width="1.2"/>
+</svg>

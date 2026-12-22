@@ -141,38 +141,6 @@
     },
   ];
 
-  const books = [
-    {
-      title: 'The Alchemist', author: 'Paulo Coelho', isbn: '9780062315007',
-      note: 'A shepherd named Santiago trades his flock for a chance to follow a recurring dream all the way to the Egyptian pyramids.',
-    },
-    {
-      title: 'The Discomfort Zone', author: 'Farrah Storr', isbn: '9780349415376',
-      cover: 'https://www.hachetteindia.com/Content/images/books/Large_Cover/9780349415376.jpg',
-      note: 'Storr breaks the idea of facing fear into small, everyday acts, like asking for honest feedback when you know it might sting.',
-    },
-    {
-      title: 'The Monk Who Sold His Ferrari', author: 'Robin Sharma', isbn: '9780062515674',
-      note: 'A lawyer returns from the Himalayas and tells an old colleague why he walked away from the life he spent years building.',
-    },
-    {
-      title: 'The Almanack of Naval Ravikant', author: 'Eric Jorgenson', isbn: '9781544514215',
-      note: 'Jorgenson gathers Naval Ravikant’s reflections on wealth and happiness, from choosing who to work with to deciding how to spend a free afternoon.',
-    },
-    {
-      title: 'The Metamorphosis', author: 'Franz Kafka', isbn: '9780553213690',
-      note: 'Gregor Samsa wakes up transformed into a giant insect. One of his first worries is how he’ll get to work on time.',
-    },
-    {
-      title: '13 Things Mentally Strong People Don’t Do', author: 'Amy Morin', isbn: '9780062358301',
-      note: 'Morin explores habits that can make setbacks harder to handle, including dwelling on the past and trying to please everyone.',
-    },
-    {
-      title: 'Harry Potter and the Philosopher’s Stone', author: 'J. K. Rowling', isbn: '9781408855652',
-      note: 'A letter from Hogwarts introduces Harry to a world of magic, his first real friends and a mystery hidden inside his new school.',
-    },
-  ];
-
   const root = document.querySelector('#off-the-clock');
   const find = selector => root.querySelector(selector);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -239,25 +207,13 @@
     }
   }
 
-  function bookCover(book, index) {
-    const src = book.cover || `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg?default=false`;
-    return `<span class="cover volume-${index}">
-      <b>${book.title}</b> <span>by ${book.author}</span>
-      <img src="${src}" loading="lazy" draggable="false" alt="" referrerpolicy="no-referrer">
-    </span>`;
-  }
-  const library = {
-    name: 'Bookshelf', items: books,
-    art: bookCover,
-    meta: book => book.author,
-  };
   const detail = document.querySelector('#keepsake');
   const itemArt = detail.querySelector('#item-art');
   const itemControls = detail.querySelector('.item-controls');
   // Leave the printed title in place if a remote image is unavailable.
-  for (const area of [find('#posters'), find('#books'), itemArt]) {
+  for (const area of [find('#posters'), itemArt]) {
     area.addEventListener('error', event => {
-      if (event.target.matches('.poster img, .cover img')) event.target.remove();
+      if (event.target.matches('.poster img')) event.target.remove();
     }, true);
   }
   let collection, position;
@@ -266,7 +222,7 @@
     collection = group;
     position = wrap(index, group.items);
     const item = group.items[position];
-    const label = [group.name, group === library ? 'Completed' : item.year, item.genre];
+    const label = [group.name, item.year, item.genre];
     detail.querySelector('#item-type').textContent = label.filter(Boolean).join(' · ');
     detail.querySelector('#item-title').textContent = item.title;
     detail.querySelector('#item-meta').textContent = group.meta(item);
@@ -274,13 +230,12 @@
     sourceLinks(item);
     itemControls.hidden = group.items.length === 1;
     detail.querySelector('#item-count').textContent = (position + 1) + ' / ' + group.items.length;
-    itemArt.innerHTML = group.art(item, position);
+    itemArt.innerHTML = group.art(item);
     if (!detail.open) detail.showModal();
     if (!itemControls.contains(document.activeElement)) detail.scrollTop = 0;
     if (!reduced.matches && window.gsap) {
       gsap.from(itemArt.firstChild, {
-        rotationY: group === library ? -83 : 0, transformPerspective: 800,
-        scale: item.page ? 0.94 : 1, opacity: 0, duration: 0.42, ease: 'power2.out',
+        scale: 0.94, opacity: 0, duration: 0.42, ease: 'power2.out',
       });
     }
   }
@@ -430,14 +385,6 @@
     if (!itemControls.hidden) openItem(collection, position + step);
   });
 
-  function populate(parent, group, render = group.art) {
-    return group.items.map((item, i) => {
-      const tile = button(parent, () => openItem(group, i));
-      tile.setAttribute('aria-haspopup', 'dialog');
-      tile.innerHTML = render(item, i);
-      return tile;
-    });
-  }
   const rail = find('#posters');
   const reels = [cinema, series, directors];
   const selectors = find('.cinema-picker').querySelectorAll('button');
@@ -452,8 +399,13 @@
     rail.setAttribute('aria-label', 'Favourite ' + selectors[index].textContent);
     rail.classList.toggle('directors', group === directors);
     rail.replaceChildren();
-    posters = populate(rail, group, item => `${poster(item)}
-      <span class="poster-caption"><strong>${item.title}</strong><small>${item.year || '↗'}</small></span>`);
+    posters = group.items.map((item, i) => {
+      const tile = button(rail, () => openItem(group, i));
+      tile.setAttribute('aria-haspopup', 'dialog');
+      tile.innerHTML = `${poster(item)}
+        <span class="poster-caption"><strong>${item.title}</strong><small>${item.year || '↗'}</small></span>`;
+      return tile;
+    });
     rail.scrollLeft = 0;
     syncReelControls();
     if (!root.hidden && !reduced.matches && window.gsap) {
@@ -484,23 +436,6 @@
       posters[wrap(target, posters)].focus();
     }
   };
-
-  const shelf = find('#books');
-  const volumes = populate(shelf, library, (book, i) =>
-    `<span class="spine volume-${i}"><span>${book.title}</span></span>${bookCover(book, i)}`);
-  const bookViews = find('.book-views').querySelectorAll('button');
-  bookViews.forEach((view, index) => {
-    view.onclick = () => {
-      if (view.getAttribute('aria-pressed') === 'true') return;
-      bookViews.forEach(option => option.setAttribute('aria-pressed', option === view));
-      shelf.classList.toggle('show-covers', index === 1);
-      if (!reduced.matches && window.gsap) {
-        gsap.fromTo(volumes, { opacity: 0, y: 8 }, {
-          opacity: 1, y: 0, duration: 0.32, stagger: 0.035, overwrite: true, clearProps: 'opacity,transform',
-        });
-      }
-    };
-  });
 
   enableRailDrag(rail);
 

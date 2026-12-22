@@ -1,0 +1,204 @@
+/* Only this React island uses Tailwind. No global preflight or unprefixed utilities. */
+@import "tailwindcss/theme.css" layer(theme) prefix(bs);
+@import "tailwindcss/utilities.css" source(none);
+@source "./Bookshelf.tsx";
+
+#bookshelf {
+  @apply bs:overflow-x-hidden bs:text-center;
+  --paper: color-mix(in srgb, var(--studio) 55%, white);
+  --hairline: color-mix(in srgb, var(--sand) 75%, var(--studio));
+  margin-inline: calc(50% - 50vw);
+  padding-block: clamp(80px, 9svh, 108px) clamp(50px, 7svh, 94px);
+  scroll-margin-top: 0;
+  background: var(--studio);
+  color: var(--ink);
+}
+#bookshelf-title {
+  margin: 0;
+  font: 600 clamp(39px, 3.65vw, 62px)/1.1 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.038em;
+}
+#bookshelf > p {
+  color: var(--muted);
+  margin: 12px auto 0;
+  max-width: min(92%, 59ch);
+  font-size: clamp(15px, 1.14vw, 19px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.book-controls {
+  gap: 8px 20px;
+  color: var(--muted);
+  margin-top: clamp(18px, 2.7svh, 36px);
+  font-size: clamp(14px, .96vw, 16px);
+}
+.book-toggle { padding: 3px; border: 1px solid var(--hairline); }
+.book-toggle button { min-width: 82px; min-height: 35px; }
+.book-toggle button[aria-pressed="true"] { color: var(--paper); font-weight: 560; }
+.book-pill { background: var(--ink); }
+.book-count span { color: var(--accent); padding-inline: 3px; font-weight: bold; }
+.book-label-slot {
+  margin: 0 12px 37px;
+  min-height: 110px;
+  padding-top: 12px;
+}
+.book-label {
+  text-align: left;
+  position: relative;
+  max-width: min(100%, 415px);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 11px;
+  padding: 12px 15px;
+  font-size: 15px;
+  line-height: 1.3;
+  box-shadow: 0 8px 16px -6px #48311626, 0 2px 3px #48311608;
+}
+.book-label::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  bottom: -7px;
+  left: calc(50% - 6px);
+  border: solid var(--hairline);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.book-label strong { font-weight: 610; text-wrap: balance; }
+.book-badge {
+  margin-left: 18px;
+  flex-shrink: 0;
+  font-size: 12px;
+  gap: 4px;
+  padding: 3px 8px;
+  background: color-mix(in srgb, var(--ink) 12%, var(--paper));
+  color: var(--ink);
+}
+.book-byline { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.book-stage {
+  width: min(100%, 912px);
+  grid-template-columns: 44px 1fr 44px;
+}
+.book-arrow {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  color: color-mix(in srgb, var(--ink) 63%, var(--studio));
+}
+.book-arrow svg { stroke: currentColor; stroke-width: 1.3; fill: none; }
+.book-arrow:is(:hover, :focus-visible) { color: var(--ink); }
+#books { container-type: inline-size; }
+.book-rail {
+  height: clamp(186px, min(69cqw, 37svh), 318px);
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.book-rail:active, .book-rail:active button { cursor: grabbing; }
+.book-volume {
+  border-radius: 3% 4% 4% 3% / 1.8%;
+  perspective: 900px;
+}
+.book-volume[aria-pressed="true"] .book-jacket {
+  box-shadow: 0 2px 4px #33240829, 0 10px 20px -6px #422c1152, 0 26px 35px -11px #38260f42;
+}
+.book-jacket {
+  display: block;
+  box-shadow: 1px 2px 4px #36260f33, 2px 10px 18px -7px #48301252;
+  transition: box-shadow .25s;
+  transform-style: preserve-3d;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.book-front, .book-spine, .book-note {
+  border-radius: inherit;
+  backface-visibility: hidden;
+}
+/* Cloth grain, the hinge crease and the glint on the fore edge. */
+.book-jacket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  background:
+    linear-gradient(90deg, #2715004a, #fff4d552 2%, #41280620 4%, #180a0029 5%, transparent 6.5%, transparent 97%, #ffefd62e 99%, #3218003b),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' opacity='.14' filter='url(%23g)' d='M0 0h150v150H0z'/%3E%3C/svg%3E");
+  box-shadow: inset 0 1px 1px #fff6de88, inset 0 -2px 2px #3d290c33;
+}
+.book-note {
+  overflow: hidden;
+  transform: rotateY(180deg);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  padding: 8%;
+  font: clamp(10.5px, min(3.4cqw, 1.98svh), 15px)/1.36 Georgia, serif;
+  text-align: left;
+}
+.book-note span { margin-top: 1em; color: var(--muted); font: 12px/1.3 'Bricolage Grotesque', sans-serif; }
+.book-spine {
+  container-type: size;
+  writing-mode: vertical-rl;
+  text-align: center;
+  color: var(--paper);
+  box-shadow: inset 5px 0 9px #0002, inset -5px 0 9px #0003;
+}
+.book-spine::before {
+  content: '';
+  position: absolute;
+  inset: 5% 14%;
+  border-inline: 3px double var(--sand);
+}
+.book-spine span {
+  text-wrap: balance;
+  max-inline-size: 80%;
+  font: 600 clamp(10px, min(6cqh, 29cqw), 19px)/1.05 Georgia, serif;
+}
+.book-baseline {
+  background: var(--sand);
+  height: 1px;
+  width: min(100%, 490px);
+  margin: auto;
+}
+.book-pages { margin-top: 18px; }
+.book-pages button { width: 24px; height: 44px; }
+.book-pages span {
+  display: block;
+  margin: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sand);
+}
+.book-pages [aria-pressed="true"] span { background: var(--ink); }
+@media (max-width: 880px) {
+  #bookshelf { padding-top: 54px; }
+}
+@media (max-width: 550px) {
+  .book-stage { grid-template-columns: 36px 1fr 36px; }
+  .book-controls { font-size: 13px; column-gap: 10px; }
+  .book-toggle button { min-width: 68px; }
+  .book-label { font-size: 14px; padding: 11px; }
+  .book-badge { font-size: 11px; margin-left: 8px; }
+  .book-label-slot { margin-bottom: 34px; }
+  .book-note { line-height: 1.25; padding: 6%; }
+  .book-note span { font-size: 10.5px; }
+}
+@media (max-width: 550px) and (max-height: 735px) {
+  #bookshelf { padding-top: 26px; scroll-margin-top: -20px; }
+  #bookshelf-title { font-size: 34px; }
+  #bookshelf > p { font-size: 14px; line-height: 1.32; margin-top: 7px; }
+  .book-controls { margin-top: 12px; }
+  .book-label-slot { min-height: 100px; padding-top: 7px; margin-bottom: 30px; }
+  .book-label { font-size: 13px; padding: 8px; }
+  .book-pages { margin-top: 8px; }
+}
+@media (max-width: 550px) and (max-height: 610px) {
+  #bookshelf { padding-top: 14px; }
+  #bookshelf-title { font-size: 31px; }
+  #bookshelf > p { font-size: 13px; line-height: 1.24; margin-top: 5px; }
+  .book-controls { margin-top: 8px; }
+  .book-label-slot { min-height: 96px; margin-bottom: 28px; }
+  .book-pages { margin-top: 2px; }
+}

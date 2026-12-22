@@ -22,20 +22,20 @@
   line-height: 1.05;
   letter-spacing: -.045em;
 }
-#off-the-clock h4 {
+#off-the-clock :where(.listening, .cinema) h4 {
   font-size: clamp(30px, 3vw, 46px);
   letter-spacing: -.04em;
   line-height: 1.08;
   margin: 0;
 }
-#off-the-clock p {
+#off-the-clock :where(.listening, .cinema) p {
   color: var(--muted);
   font-size: clamp(15px, 1.14vw, 18px);
   line-height: 1.45;
   max-width: 45ch;
   text-wrap: pretty;
 }
-#off-the-clock button {
+#off-the-clock :where(.listening, .cinema) button {
   min-height: 44px;
 }
 #off-the-clock :is(#apple-track, .playlists a) {
@@ -62,13 +62,13 @@
   gap: clamp(22px, 3vw, 50px);
   margin-bottom: 14px;
 }
-:is(.record-picker, .cinema-picker, .book-views) button {
+:is(.record-picker, .cinema-picker) button {
   font-size: clamp(18px, 1.65vw, 26px);
   font-weight: 560;
   letter-spacing: -.025em;
   color: var(--muted);
 }
-:is(.record-picker, .cinema-picker, .book-views) button:is([aria-pressed="true"], :hover) {
+:is(.record-picker, .cinema-picker) button:is([aria-pressed="true"], :hover) {
   color: var(--ink);
   text-decoration: underline var(--accent) 2px;
   text-underline-offset: 6px;
@@ -144,7 +144,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .playing .disc { animation: rotate-disc 3.6s linear infinite; }
 }
-.jacket, .poster, .cover {
+.jacket, .poster {
   display: block;
   position: relative;
   container-type: inline-size;
@@ -371,100 +371,6 @@
   #posters button:nth-child(even):hover .poster { transform: translateY(-6px) rotate(1.5deg); }
 }
 
-/* Clothbound spines and the cover view share the same seven buttons. */
-.library { text-align: center; }
-#off-the-clock .library p { margin: 14px auto 12px; text-wrap: balance; }
-.book-views {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-}
-.shelf {
-  display: flex;
-  justify-content: center;
-  margin: 24px auto 12px;
-}
-.shelf:not(.show-covers) {
-  width: min(100%, 640px);
-  position: relative;
-  aspect-ratio: 1.74;
-  container-type: inline-size;
-  align-items: end;
-  padding-right: min(6%, 44px);
-  padding-bottom: 8px;
-}
-.shelf:not(.show-covers)::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 8px;
-  background: var(--sand);
-  box-shadow: inset 0 2px var(--ink), 0 9px 14px var(--shadow);
-}
-.shelf button { min-width: 0; transition: translate .25s; }
-.shelf:not(.show-covers) button {
-  width: 13%;
-  height: 92%;
-}
-.shelf:not(.show-covers) button:nth-child(2) { height: 82%; }
-.shelf:not(.show-covers) button:nth-child(3) { height: 94%; }
-.shelf:not(.show-covers) button:nth-child(4) { height: 88%; }
-.shelf:not(.show-covers) button:nth-child(5) { height: 80%; }
-.shelf:not(.show-covers) button:nth-child(6) { height: 98%; }
-.shelf:not(.show-covers) button:last-child {
-  height: 95%;
-  rotate: 8deg;
-  transform-origin: bottom right;
-}
-.shelf button:is(:hover, :focus-visible) { translate: 0 -10px; }
-.shelf:not(.show-covers) .cover, .show-covers .spine { display: none; }
-.show-covers { max-width: 1160px; flex-wrap: wrap; gap: 22px 2%; }
-.show-covers button { width: 12.5%; }
-.spine, .cover {
-  width: 100%;
-  height: 100%;
-  background: var(--binding, var(--ink));
-  color: var(--lettering, var(--studio));
-  box-shadow: inset 3px 0 4px var(--shadow), inset -6px 0 6px var(--shadow), inset 6px 0 5px #f0dfc12b;
-}
-.volume-1, .volume-4 { --binding: var(--sand); --lettering: var(--ink); }
-.volume-2, .volume-5 {
-  --binding: color-mix(in srgb, var(--sand) 58%, var(--accent));
-  --lettering: var(--ink);
-}
-.spine {
-  position: relative;
-  display: flex;
-  writing-mode: vertical-rl;
-  text-orientation: sideways;
-  align-items: center;
-  justify-content: center;
-  font: italic 4.65cqw/1.04 Instrument, serif;
-  border-radius: 3px 3px 0 0;
-}
-.spine span { max-inline-size: 80%; text-wrap: balance; }
-.shelf button:nth-child(n+6) .spine { font-size: 4.1cqw; }
-.spine::after {
-  content: '';
-  position: absolute;
-  inset: 6% 12%;
-  border-block: none;
-  border-inline: double 3px;
-}
-.cover {
-  height: auto;
-  display: grid;
-  place-content: space-around center;
-  aspect-ratio: 2/3;
-  transform-origin: left;
-}
-.cover b { font: italic 15cqw/1 Instrument, serif; text-wrap: balance; }
-.cover span { font-size: 8cqw; }
-.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--ink); }
-#keepsake:has(.cover) h2 { font-size: clamp(28px, 3.2vw, 43px); text-wrap: balance; }
-
 /* Expanded views use the same ink background as the case studies. */
 #keepsake { width: min(92%, 800px); }
 #keepsake form { z-index: 1; }
@@ -477,12 +383,11 @@
   clear: both;
 }
 #keepsake h2 {
-  font-size: clamp(36px, 4vw, 62px);
+  font-size: clamp(32px, 3.6vw, 49px);
   margin: 0 0 12px;
   overflow-wrap: anywhere;
 }
 #keepsake #item-note { margin-top: 20px; color: var(--studio); }
-#keepsake:has(.poster) h2 { font-size: clamp(32px, 3.6vw, 49px); }
 #item-source { margin-top: 16px; font-size: 14px; }
 #item-source a { text-decoration: underline; text-underline-offset: 3px; }
 #item-source a:first-child { display: inline-flex; align-items: center; min-height: 44px; color: var(--studio); }
@@ -492,11 +397,9 @@
 #item-art .director-photo img { position: relative; height: auto; }
 .item-controls { gap: 14px; justify-content: center; }
 #item-art { font-size: clamp(13px, 2.4vw, 21px); }
-#item-art .cover { outline: 1px solid var(--sand); }
 
 @media (max-width: 880px) {
   #off-the-clock, .cinema, .library { scroll-margin-top: 10px; }
-  .show-covers button { width: 21%; }
   #off-the-clock:not([hidden]), .listening { column-gap: 5%; }
   #posters button, #posters.directors button { flex-basis: 29%; }
   .cinema-heading { gap: 2%; }
@@ -524,15 +427,6 @@
   #item-art { width: min(64%, 26svh); margin: auto; }
   #item-art:has(.director-photo) { width: min(84%, 30svh); }
   #keepsake #item-note { margin-top: 12px; }
-}
-@media (max-width: 520px) {
-  .show-covers { gap: 18px 4%; }
-  .show-covers button { width: 30%; }
-}
-@media (max-width: 720px) and (max-height: 740px) {
-  #keepsake:has(.cover) .item-view { gap: 14px; margin: 32px 0 8px; }
-  #item-art:has(.cover) { width: min(54%, 19svh); }
-  #keepsake:has(.cover) h2 { font-size: 25px; margin-bottom: 6px; }
 }
 @media (max-width: 370px) {
   .track-row { gap: 6px; }
