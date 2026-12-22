@@ -13,7 +13,10 @@
     <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="off-clock.css" />
+    <link rel="stylesheet" href="journey.css" />
     <script defer src="assets/gsap.min.js"></script>
+    <script defer src="assets/Draggable.min.js"></script>
+    <script defer src="assets/InertiaPlugin.min.js"></script>
     <script defer src="app.js"></script>
     <script defer src="off-clock.js"></script>
   </head>
@@ -52,90 +55,169 @@
           <p class="byline">“I love to code and build things. It’s what keeps me going.”</p>
         </div>
       </section>
-      <section id="work" aria-labelledby="work-title">
-        <div class="heading">
-          <h2 id="work-title">Selected <em>work</em></h2>
-          <div class="switcher" role="group" aria-label="Project view">
-            <button aria-pressed="true" aria-controls="projects">
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z" /></svg
-              >Grid
-            </button>
-            <button aria-pressed="false" aria-controls="projects">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 2h16M0 8h16M0 14h16" /></svg>List
-            </button>
-            <button aria-pressed="false" aria-controls="stack">
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="m8 1 7 4-7 4-7-4zM1 8l7 4 7-4M1 11l7 4 7-4" /></svg
-              >Stack
-            </button>
-          </div>
+      <section id="work" aria-labelledby="work-title" aria-roledescription="carousel">
+        <h2 id="work-title">Selected <em>work</em></h2>
+        <div class="deck">
+          <button class="project-card speech" aria-label="Show SpeechEngine">
+            <img class="project-cover" src="assets/speech.svg" alt="" />
+            <span class="project-window">
+              <span>01 / SpeechEngine</span>
+              <img src="assets/work-speech.jpg" alt="SpeechEngine text-to-speech landing page" />
+            </span>
+          </button>
+          <button class="project-card spend" aria-label="Show SpendWise">
+            <img class="project-cover" src="assets/spend.svg" alt="" />
+            <span class="project-window">
+              <span>02 / SpendWise</span>
+              <img src="assets/work-spend.jpg" alt="SpendWise budgeting homepage" />
+            </span>
+          </button>
+          <button class="project-card resume" aria-label="Open Resumind case study" aria-haspopup="dialog">
+            <img class="project-cover" src="assets/resume.svg" alt="" />
+            <span class="project-window">
+              <span>03 / Resumind</span>
+              <img src="assets/work-resumind.svg" alt="Illustrated cover for the Resumind résumé review tool" />
+            </span>
+          </button>
         </div>
-        <div
-          class="carousel"
-          id="stack"
-          hidden
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Project artwork"
-        >
-          <div class="deck">
-            <button class="art front" aria-label="Open project 01">
-              <img src="assets/speech.svg" alt="SpeechEngine audio waveform" />
-            </button>
-            <button class="art right" aria-label="Show project 02">
-              <img src="assets/spend.svg" alt="SpendWise monthly budget chart" />
-            </button>
-            <button class="art left" aria-label="Show project 03">
-              <img src="assets/resume.svg" alt="Resumind résumé review illustration" />
-            </button>
+        <svg class="drag-hint" viewBox="0 0 260 48" aria-hidden="true">
+          <path d="M4 3 Q130 31 256 3" fill="none" stroke="currentColor" stroke-dasharray="3 4" />
+          <defs><path id="drag-arc" d="M0 23 Q130 51 260 23"/></defs>
+          <text fill="currentColor" font-size="14" text-anchor="middle">
+            <textPath href="#drag-arc" startOffset="50%">←  Drag deck to browse with GSAP  →</textPath>
+          </text>
+        </svg>
+        <div class="project-meta">
+          <div class="project-captions">
+            <template id="project-caption">
+              <div class="project-info">
+                <button class="work-link" aria-haspopup="dialog">
+                  <span class="project-title"></span><span class="out" aria-hidden="true">↗</span>
+                </button>
+                <p></p>
+                <div class="project-resources">
+                  <small class="project-stack"></small>
+                  <a class="live-site">Live Site <span aria-hidden="true">↗</span></a>
+                  <a class="source-code">GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </template>
           </div>
           <div class="controls">
-            <button aria-label="Previous artwork">←</button>
-            <span aria-live="polite" aria-atomic="true">01 / 03</span>
-            <button aria-label="Next artwork">→</button>
+            <button type="button" aria-label="Previous project">←</button>
+            <span aria-live="polite" aria-atomic="true"></span>
+            <button type="button" aria-label="Next project">→</button>
           </div>
-        </div>
-        <div class="grid" id="projects">
-          <button class="card" aria-haspopup="dialog">
-            <span class="preview"><img src="assets/speech.svg" alt="" /></span>
-            <span class="caption">
-              <span class="name">SpeechEngine</span><small>01 / Text to speech</small>
-            </span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="card" aria-haspopup="dialog">
-            <span class="preview"><img src="assets/spend.svg" alt="" /></span>
-            <span class="caption">
-              <span class="name">SpendWise</span><small>02 / Personal finance</small>
-            </span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="card" aria-haspopup="dialog">
-            <span class="preview"><img src="assets/resume.svg" alt="" /></span>
-            <span class="caption">
-              <span class="name">Resumind</span><small>03 / AI résumé review</small>
-            </span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </button>
         </div>
       </section>
 
-      <section id="about" class="split" aria-labelledby="about-title">
-        <h2 id="about-title">About <em>me</em></h2>
-        <div class="bio">
-          <p class="intro-line">Hi, I’m <em>Ashis Swain</em>, a full-stack developer based in Bhubaneswar, India.</p>
-          <p>I studied Computer Science at Silicon University. A race condition got me curious about distributed systems. I still sketch out what happens when two requests arrive at the same time.</p>
-          <p>I’m SAP certified in back-end development with ABAP Cloud. Lately, I’ve been exploring AI agents and system design through my <a href="https://github.com/Ashisswain77?tab=stars">GitHub stars</a>.</p>
-          <h3>My toolkit</h3>
-          <ul class="tools">
-            <li>TypeScript</li>
-            <li>React</li>
-            <li>Next.js</li>
-            <li>Node.js</li>
-            <li>PostgreSQL</li>
-          </ul>
-          <a class="personal-link" href="#off-the-clock" hidden>Off the clock ↓</a>
+      <section id="about" aria-labelledby="about-title">
+        <div class="about-sheet">
+          <div class="about-layout">
+            <h2 id="about-title">About <em>me<svg aria-hidden="true" viewBox="0 0 230 28" fill="none">
+              <path d="M3 12Q114 1 227 9L56 22Q122 19 181 25" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg></em></h2>
+
+            <div class="bio">
+              <div class="bio-copy">
+                <p class="intro-line">Hi, I’m <em>Ashis Swain</em>, a full-stack developer based in Bhubaneswar, <span>India. <svg class="location-pin" aria-hidden="true" viewBox="0 0 36 44" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M18 41C12 34 2.5 27.5 2.5 17A15.5 15.5 0 0 1 33.5 17C33.5 27.5 24 34 18 41Z"/>
+                  <circle cx="18" cy="17" r="6"/>
+                </svg></span></p>
+                <p>I studied Computer Science at Silicon University. I build robust, scalable web applications, distributed back-end architectures, and tools that live on the internet.</p>
+                <p>I’m SAP certified in back-end development with ABAP Cloud. Lately, I’ve been exploring AI agents, cloud systems, and system design.</p>
+              </div>
+              <dl class="bio-facts">
+                <div>
+                  <dt><span aria-hidden="true">[01]</span> Role</dt>
+                  <dd>Full-Stack Developer</dd>
+                </div>
+                <div>
+                  <dt><span aria-hidden="true">[02]</span> Location</dt>
+                  <dd>Bhubaneswar, India</dd>
+                </div>
+                <div>
+                  <dt><span aria-hidden="true">[03]</span> Status</dt>
+                  <dd>Building Online</dd>
+                </div>
+              </dl>
+              <div class="bio-tools">
+                <h3>My toolkit</h3>
+                <ul class="tools" role="list">
+                  <li>TypeScript</li>
+                  <li>React</li>
+                  <li>Next.js</li>
+                  <li>Node.js</li>
+                  <li>PostgreSQL</li>
+                </ul>
+              </div>
+              <div class="bio-interests">
+                <a class="personal-link" href="#off-the-clock" hidden>Off the clock <span aria-hidden="true">↓</span></a>
+                <ul role="list">
+                  <li>Building Side Projects</li>
+                  <li>System Architecture</li>
+                  <li>Open Source</li>
+                </ul>
+              </div>
+            </div>
+
+            <figure class="topology">
+              <figcaption>
+                <span>System topology // Client → API → Servers</span>
+                <span class="live-label">Production live</span>
+              </figcaption>
+              <div class="network">
+                <div class="network-node client">
+                  <strong>Client</strong>
+                  <span>Web &amp; Mobile<br />Browsers</span>
+                  <svg aria-hidden="true" viewBox="0 0 150 74">
+                    <rect x="3" y="6" width="66" height="48" rx="5"/>
+                    <path d="M3 43H69M28 54V66M44 54V66M21 66H51"/>
+                    <rect x="105" y="3" width="40" height="64" rx="6"/>
+                    <path d="M120 10H130M121 59H129"/>
+                  </svg>
+                  <small>Client-side</small>
+                </div>
+                <div class="network-flow request">
+                  <span>HTTP Requests<br />/ JSON</span>
+                </div>
+                <div class="network-node gateway">
+                  <strong>API gateway</strong>
+                  <span>Load Balancer<br />&amp; Routing</span>
+                  <svg aria-hidden="true" viewBox="0 0 74 74">
+                    <path d="M2 37H72M22 37C35 37 40 20 50 11H72M22 37C35 37 40 54 50 63H72M65 3L73 11L65 19M65 29L73 37L65 45M65 55L73 63L65 71"/>
+                  </svg>
+                  <small>API / Routing layer</small>
+                </div>
+                <div class="network-flow route" aria-hidden="true"></div>
+                <div class="network-node services">
+                  <strong>Servers &amp; Services</strong>
+                  <span>Application Servers<br />(Node.js / Cloud)</span>
+                  <svg aria-hidden="true" viewBox="0 0 250 76">
+                    <g id="server-rack">
+                      <rect x="3" y="2" width="56" height="17" rx="3"/>
+                      <rect x="3" y="19" width="56" height="17" rx="3"/>
+                      <rect x="3" y="36" width="56" height="17" rx="3"/>
+                      <path d="M12 10V11M12 27V28M12 44V45M31 53V63M2 69H25M37 69H60"/>
+                      <circle cx="31" cy="69" r="5.5"/>
+                    </g>
+                    <use href="#server-rack" x="94"/>
+                    <use href="#server-rack" x="188"/>
+                  </svg>
+                  <small>Server cluster &amp; services</small>
+                </div>
+                <div class="network-flow persistence" aria-hidden="true"></div>
+                <div class="network-node storage">
+                  <svg aria-hidden="true" viewBox="0 0 64 70">
+                    <ellipse cx="32" cy="14" rx="29" ry="12"/>
+                    <path d="M3 14V55A29 12 0 0 0 61 55V14M3 35A29 12 0 0 0 61 35"/>
+                  </svg>
+                  <span>Database / Storage<br />(PostgreSQL)</span>
+                  <small>Persistent storage</small>
+                </div>
+              </div>
+            </figure>
+          </div>
         </div>
 
         <div id="off-the-clock" role="region" aria-labelledby="off-title" hidden>
@@ -216,54 +298,107 @@
         </div>
       </section>
 
-      <section id="journey" class="split" aria-labelledby="journey-title">
-        <div class="journey-heading">
+      <section id="journey" aria-labelledby="journey-title">
+        <div class="journey-bar">
           <h2 id="journey-title">My <em>journey</em></h2>
-          <div class="journey-index" aria-hidden="true" hidden>
-            <span></span><span class="index-track"></span><span></span>
+          <div class="journey-controls" hidden>
+            <button type="button" aria-label="Previous chapter" aria-controls="chapters">←</button>
+            <button type="button" aria-label="Next chapter" aria-controls="chapters">→</button>
           </div>
         </div>
-        <!-- Add or reorder moments here, oldest first. Keep the present entry last. -->
-        <ol class="timeline" role="list">
+        <!-- The paragraph is the card caption. The template holds the expanded story. -->
+        <ol id="chapters" class="timeline" role="list">
           <li>
-            <small>Early years</small>
-            <h3>DAV Public School</h3>
-            <p>I started at DAV in pre-primary and stayed through Class 5. I left for family reasons, but most of my earliest school memories are from my time there.</p>
+            <article class="chapter stamp">
+              <img src="assets/journey-dav.svg" width="300" height="150" alt="" />
+              <small>Early years</small>
+              <h3>DAV Public School</h3>
+              <p>From pre-primary through Class 5, DAV was home to most of my early school memories.</p>
+              <template>
+                <p>I started at DAV in pre-primary and stayed through Class 5. I left for family reasons, but most of my earliest school memories are from my time there.</p>
+              </template>
+            </article>
           </li>
           <li>
-            <small>6th–12th</small>
-            <h3>Guidance English Medium School</h3>
-            <p>I joined Guidance in Class 6, earned my Secondary School Certificate after the Class 10 board exams, and completed Class 12 there before heading to college.</p>
+            <article class="chapter certificate">
+              <img src="assets/journey-guidance.svg" width="300" height="150" alt="" />
+              <small>6th–12th</small>
+              <h3>Guidance English Medium School</h3>
+              <p>I joined in Class 6 and stayed through both my Class 10 and Class 12 boards.</p>
+              <template>
+                <p>I joined Guidance in Class 6, earned my Secondary School Certificate after the Class 10 board exams, and completed Class 12 there before heading to college.</p>
+              </template>
+            </article>
           </li>
           <li>
-            <small>2022</small>
-            <h3>Starting at Silicon University</h3>
-            <p>My JEE Main rank earned me a place in Silicon University’s B.Tech programme in Computer Science. Outside the classroom, I explored sports and event management.</p>
+            <article class="chapter">
+              <img src="assets/journey-campus.svg" width="300" height="150" alt="" />
+              <small>2022</small>
+              <h3>Silicon University</h3>
+              <p>I started my B.Tech in Computer Science and explored sports and event management.</p>
+              <template>
+                <p>My JEE Main rank earned me a place in Silicon University’s B.Tech programme in Computer Science. Outside the classroom, I explored sports and event management.</p>
+              </template>
+            </article>
           </li>
           <li>
-            <small>2024</small>
-            <h3>Worked on Building Personal Projects</h3>
-            <p>I learned the MERN stack and built side projects for my résumé. Each project gave me more practice writing code and taught me how the parts of a website fit together.</p>
+            <article class="chapter">
+              <img src="assets/journey-projects.svg" width="300" height="150" alt="" />
+              <small>2024–Present</small>
+              <h3>Personal Projects</h3>
+              <p>I learned the MERN stack by building web apps, one side project at a time.</p>
+              <template>
+                <p>I learned the MERN stack and built side projects for my résumé. Each project gave me more practice writing code and taught me how the parts of a website fit together.</p>
+                <div class="chapter-links" data-live-projects></div>
+              </template>
+            </article>
           </li>
           <li>
-            <small>Internship</small>
-            <h3>Viden EduTech</h3>
-            <p>I did an internship where I worked on a health insurance platform. I migrated it to React, Next.js and TypeScript and added server-side rendering over 3 months.</p>
+            <article class="chapter">
+              <img src="assets/journey-viden.svg" width="300" height="150" alt="" />
+              <small>Internship</small>
+              <h3>Viden EduTech</h3>
+              <p>I spent three months moving a health insurance platform to React, Next.js and TypeScript.</p>
+              <template>
+                <p>I did an internship where I worked on a health insurance platform. I migrated it to React, Next.js and TypeScript and added server-side rendering over 3 months.</p>
+              </template>
+            </article>
           </li>
           <li>
-            <small>Aug 2026</small>
-            <h3>Graduation</h3>
-            <p>On 22 August 2026, I graduated from Silicon University with a B.Tech in Computer Science and a CGPA of 7.8.</p>
+            <article class="chapter">
+              <img src="assets/journey-java.svg" width="300" height="150" alt="" />
+              <small>Jul 2026</small>
+              <h3>Practicing DSA in JAVA</h3>
+              <p>I returned to data structures and algorithms and started sharing my NeetCode solutions on GitHub.</p>
+              <template>
+                <p>I started studying data structures and algorithms in my third year of college. I took a break as my coursework intensified, then resumed practising in Java. I now track my progress by sharing my NeetCode solutions on GitHub.</p>
+                <div class="chapter-links"><a href="https://github.com/Ashisswain77">My GitHub profile ↗</a></div>
+              </template>
+            </article>
           </li>
           <li>
-            <small>Jul 2026</small>
-            <h3>Practicing DSA in JAVA</h3>
-            <p>I started studying data structures and algorithms in my third year of college. I took a break as my coursework intensified, then resumed practising in Java. I now track my progress by sharing my NeetCode solutions on GitHub.</p>
+            <article class="chapter">
+              <img src="assets/journey-graduation.svg" width="300" height="150" alt="" />
+              <small>Aug 2026</small>
+              <h3>Graduation</h3>
+              <p>I graduated from Silicon University with a B.Tech in Computer Science and a CGPA of 7.8.</p>
+              <template>
+                <p>On 22 August 2026, I graduated from Silicon University with a B.Tech in Computer Science and a CGPA of 7.8.</p>
+              </template>
+            </article>
           </li>
-          <li aria-current="step">
-            <small>Present</small>
-            <h3>What I’m exploring</h3>
-            <p>I’m studying how applications scale and how AI systems can retrieve relevant information before answering a question.</p>
+          <li>
+            <article class="chapter">
+              <img src="assets/journey-exploring.svg" width="300" height="150" alt="" />
+              <small>Present</small>
+              <h3>What I’m exploring</h3>
+              <div class="topics"><span>Scaling</span><span>AI systems</span><span>RAG</span></div>
+              <p>I’m studying how apps scale and how AI finds information before it answers.</p>
+              <template>
+                <p>I’m studying how applications scale and how AI systems can retrieve relevant information before answering a question. I’m exploring system design, AI agents and retrieval-augmented generation (RAG).</p>
+                <div class="chapter-links"><a href="https://github.com/Ashisswain77?tab=stars">My GitHub stars ↗</a></div>
+              </template>
+            </article>
           </li>
         </ol>
       </section>
@@ -303,7 +438,16 @@
     </main>
     <footer id="footer">
       <div class="footer-inner">
+        <div class="footer-meta">
+          <p class="local-time">
+            Bhubaneswar, India <time id="local-clock"></time>
+            <span id="local-date"></span>
+          </p>
+          <a class="return" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+          <small>© <span id="year"></span> Ashis Swain</small>
+        </div>
         <div class="footer-base">
+          <p class="footer-quote">“Refuse to be underestimated”</p>
           <!-- Bootstrap Icons 1.13.1 · see assets/bootstrap-icons-LICENSE.txt -->
           <span id="new-tab" hidden>Opens in a new tab</span>
           <ul class="socials" aria-label="Social profiles">
@@ -356,14 +500,19 @@
               </a>
             </li>
           </ul>
-          <small>© <span id="year"></span> Ashis Swain</small>
-          <a class="return" href="#home">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </footer>
     <dialog aria-labelledby="case-title">
       <form method="dialog"><button aria-label="Close case study" autofocus>×</button></form>
       <div id="detail"></div>
+    </dialog>
+    <dialog id="chapter-detail" aria-labelledby="chapter-title">
+      <form method="dialog"><button aria-label="Close chapter" autofocus>×</button></form>
+      <small></small>
+      <img width="300" height="150" alt="" />
+      <h2 id="chapter-title"></h2>
+      <div class="chapter-story"></div>
     </dialog>
     <dialog id="keepsake" aria-labelledby="item-title">
       <form method="dialog"><button aria-label="Close detail" autofocus>×</button></form>

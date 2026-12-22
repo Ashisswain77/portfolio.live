@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#1f3123">
+  <title>Silicon University graduation certificate, 22 August 2026, CGPA 7.8</title>
+  <defs>
+    <linearGradient id="paper" x2=".75" y2="1">
+      <stop stop-color="#f3e8cd"/>
+      <stop offset=".35" stop-color="#fffcf1"/>
+      <stop offset=".72" stop-color="#faf3e1"/>
+      <stop offset="1" stop-color="#f0e4ca"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".6" y2="1">
+      <stop stop-color="#e0ac56"/>
+      <stop offset=".44" stop-color="#ffd784"/>
+      <stop offset=".58" stop-color="#bf802b"/>
+      <stop offset=".89" stop-color="#e1b672"/>
+      <stop offset="1" stop-color="#af7220"/>
+    </linearGradient>
+    <linearGradient id="pearl" x2=".85" y2=".85">
+      <stop stop-color="#d3bf97"/>
+      <stop offset=".45" stop-color="#fffcf0"/>
+      <stop offset=".7" stop-color="#d7cbb1"/>
+      <stop offset="1" stop-color="#f6eed7"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#5f4323" flood-opacity=".22"/>
+    </filter>
+    <g id="medal" stroke-linejoin="round" stroke-width=".9">
+      <path d="m-9 8-10 26 8-2 4 6L1 14l7 24 4-6 8 2L9 7Z"/>
+      <path d="m-7 12-6 16 5-1 3 3 5-14 5 14 3-3 6 1-6-16Z" fill="#5d360d" stroke="none" opacity=".24"/>
+      <path d="M0-24l5 2.5 5-.8 3.6 4.3 5.2 1.8.8 5L23.5-7l-.9 5 2 5-3.8 4.6.2 5.2-5.1 2.5-2.5 4.8-5.7.5L3 24l-5-1.4-5 1-4-3.8-5.5-.8-1.7-5-4.4-3 .2-5.6L-25 1l2.4-5.1-.6-5.4 4.3-3 .8-5.6 5.3-1.5 3.4-3.9 5.3 1.2Z"/>
+      <g fill="none">
+        <circle r="20.8" stroke="#fff9e6" stroke-width="1.3" opacity=".7"/>
+        <circle r="20" stroke-width=".65"/>
+        <circle r="17.6" stroke-width="1.8" stroke-dasharray=".7 1.6"/>
+        <circle r="15" stroke-width=".55"/>
+      </g>
+    </g>
+    <path id="stamp-top" d="M-20 0a20 20 0 0 1 40 0"/>
+    <path id="stamp-bottom" d="M-25 0a25 25 0 0 0 50 0"/>
+  </defs>
+  <g stroke="#a68d69" stroke-width=".85" fill="none">
+    <rect x="5.5" y="4" width="289" height="139" rx="2.2" fill="url(#paper)" filter="url(#shadow)"/>
+    <rect x="15" y="13" width="270" height="121" stroke-width=".55"/>
+    <path d="M28 10h244a16 16 0 0 0 16 16v95a16 16 0 0 0-16 16H28a16 16 0 0 0-16-16V26a16 16 0 0 0 16-16Z" stroke-width="1.9" opacity=".74"/>
+    <path d="M31.5 14a18 18 0 0 1-15.5 16v87a18 18 0 0 1 15.5 16h237a18 18 0 0 1 15.5-16V30a18 18 0 0 1-15.5-16Z"/>
+  </g>
+  <text x="150" y="38" font-size="18" font-weight="bold" letter-spacing=".2">SILICON UNIVERSITY</text>
+  <text x="150" y="54" font-size="12">22 AUG 2026 · CGPA 7.8</text>
+  <g transform="translate(77 94) scale(.91)" stroke="#745e40" filter="url(#shadow)">
+    <use href="#medal" fill="url(#pearl)"/>
+    <g fill="#fdf6e3" stroke-linejoin="round" stroke-width="1">
+      <path d="M-11-5v12q6-1 11 2 5-3 11-2V-5ZM0-5q-4-3-9-3V5q5 .1 9 3 4-3 9-3V-8q-5 0-9 3ZM0-5V8"/>
+      <path d="m0-7 1-2 2-.4-1.4-1.4.3-2L0-12l-1.9-.8.3 2L-3-9.4l2 .4Z" fill="#947a4b" stroke-width=".5"/>
+    </g>
+  </g>
+  <g transform="translate(150 92)" stroke="#78440b" filter="url(#shadow)">
+    <use href="#medal" fill="url(#gold)"/>
+    <g fill="#f5d393" stroke-linejoin="round" stroke-width=".9">
+      <path d="M-11-4 0-10l11 6v1h-22ZM-9-3v9h2v-9m3 0v9h2v-9m4 0v9h2v-9m3 0v9h2v-9M-11 6h22v2h-22Z"/>
+      <path d="M-9 10H9"/>
+      <circle cy="-6" r="1.25"/>
+    </g>
+  </g>
+  <g transform="translate(223 95) rotate(11)" fill="#344335" text-anchor="middle">
+    <g fill="none" stroke="#344335">
+      <circle r="27.5"/><circle r="25.8" stroke-width=".55"/><circle r="18"/>
+    </g>
+    <text font-size="7.8" letter-spacing=".75"><textPath href="#stamp-top" startOffset="50%">CONFERRED</textPath></text>
+    <text font-size="6.6" letter-spacing="1.2"><textPath href="#stamp-bottom" startOffset="50%">B.TECH</textPath></text>
+    <rect x="-34" y="-7.5" width="68" height="15" rx="1.6" stroke="#344335" fill="#fbf6ea"/>
+    <text y="3" font-size="8.4" font-weight="bold">22 AUG 2026</text>
+  </g>
+</svg>

@@ -1,18 +1,6 @@
-/* The collections share About's paper, type and margins. */
-#about {
-  row-gap: clamp(88px, 10vw, 168px);
-}
-.bio .personal-link:not([hidden]) {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 22px;
-  font-weight: 650;
-  text-decoration-color: var(--accent);
-}
+/* Personal collections below the profile. */
 #off-the-clock {
-  grid-column: 1 / -1;
-  min-width: 0;
+  margin-top: var(--section-top);
   scroll-margin-top: 100px;
 }
 #off-the-clock:not([hidden]) {

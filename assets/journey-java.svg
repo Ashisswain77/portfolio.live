@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" font-family="Arial, Helvetica, sans-serif" fill="#1f3123">
+  <title>Java notebook with a binary tree and a NeetCode postmark</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2=".9" y2=".85">
+      <stop stop-color="#fffdf4"/>
+      <stop offset=".5" stop-color="#fbf6ea"/>
+      <stop offset="1" stop-color="#f5ecd8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#5f4323" flood-opacity=".22"/>
+    </filter>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 12V0H12" fill="none" stroke="#ab9167" stroke-opacity=".55" stroke-width=".85"/>
+    </pattern>
+    <g id="ring">
+      <circle r="4" fill="#fffdf7" stroke="#917954" stroke-width=".75"/>
+      <circle r="2.7" fill="#8d8267"/>
+      <path d="M-14-1.7H-2q3 0 3 2t-3 2h-12" stroke="#917954" stroke-width="1.75" fill="none" stroke-linecap="round"/>
+      <path d="M-14-2H-2q3 0 3 2" stroke="#e4d7b9" stroke-width=".85" fill="none"/>
+    </g>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M.8.6 6 3.5.8 6.4" fill="none" stroke="#1f3123"/>
+    </marker>
+    <circle id="node" r="6.1" fill="#fffaf0" stroke="#203f32" stroke-width="1.05"/>
+    <path id="top" d="M-27 0a27 27 0 0 1 54 0"/>
+    <path id="bottom" d="M-31 0a31 31 0 0 0 62 0"/>
+    <path id="wave" d="M0 0c19-12 24 11 43-1"/>
+  </defs>
+  <g stroke="#917954" stroke-width=".9" filter="url(#shadow)">
+    <rect x="17" y="12" width="271" height="128" rx="9" fill="#f0e4c9" transform="rotate(1 152 76)"/>
+    <g transform="rotate(-1 150 75)">
+      <rect x="11" y="6" width="271" height="129" rx="9" fill="url(#paper)"/>
+      <rect x="11" y="6" width="271" height="129" rx="9" fill="url(#grid)"/>
+      <path d="M34 6v129" stroke="#c1a177" stroke-width=".75"/>
+    </g>
+  </g>
+  <g transform="rotate(-1 150 75)">
+    <g transform="translate(20 21)">
+      <use href="#ring"/><use href="#ring" y="16"/><use href="#ring" y="32"/>
+      <use href="#ring" y="48"/><use href="#ring" y="64"/><use href="#ring" y="80"/><use href="#ring" y="96"/>
+    </g>
+    <g stroke="#1f3123" fill="none" stroke-linecap="round" marker-end="url(#arrow)">
+      <path d="M109 34 87 51"/><path d="m120 34 22 17"/>
+      <path d="M75 61 64 79"/><path d="m83 61 11 18"/>
+      <path d="M146 61 135 79"/><path d="m153 61 12 18"/>
+      <path d="M95 92 84 108"/><path d="m102 92 12 16"/>
+    </g>
+    <g fill="#fffdf4">
+      <use href="#node" x="114.5" y="30"/>
+      <use href="#node" x="79" y="56"/><use href="#node" x="149.5" y="56"/>
+      <use href="#node" x="60" y="86"/><use href="#node" x="98.5" y="86"/>
+      <use href="#node" x="131" y="86"/><use href="#node" x="169" y="86"/>
+      <use href="#node" x="80" y="115"/><use href="#node" x="118" y="115"/>
+    </g>
+    <rect x="165" y="107" width="68" height="18" rx="3" fill="#e5d6b8" opacity=".96"/>
+    <text x="199" y="120" text-anchor="middle" font-size="10.6">CODEBASE</text>
+    <g stroke="#917954" stroke-width=".9" fill="#fbf6ea">
+      <path d="M251 87v29m-12-14h24"/>
+      <circle cx="251" cy="87" r="3.6"/><circle cx="251" cy="116" r="3.6"/>
+      <circle cx="239" cy="102" r="3.6"/><circle cx="263" cy="102" r="3.6"/>
+      <circle cx="251" cy="102" r="3.6" fill="#e7ce9d"/>
+    </g>
+    <g transform="translate(220 53)" stroke="#a25b0d" opacity=".94">
+      <circle r="35.5" fill="#fff9e8" fill-opacity=".52"/>
+      <circle r="33.5" stroke-width=".55" fill="none"/>
+      <g fill="#944d05" text-anchor="middle" stroke="none" font-size="9" letter-spacing="1">
+        <text><textPath href="#top" startOffset="50%">NEETCODE · JAVA</textPath></text>
+        <text letter-spacing="1.4"><textPath href="#bottom" startOffset="50%">GITHUB</textPath></text>
+        <circle cx="28.5" cy="5" r="1.5"/><circle cx="-28.5" cy="5" r="1.5"/>
+      </g>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-13 1q1 13 13 13T13 1Z" fill="#f2d59c" fill-opacity=".5"/>
+        <ellipse cy="1" rx="13" ry="2" fill="#fff6e3"/>
+        <path d="M13 3c11-3 7 8-4 7m-24 4q15 6 30 0M-3-3c-13-9 14-12 6-20M2-3c-5-6 8-8 5-13" stroke-width="1.1"/>
+      </g>
+      <g transform="translate(32 -12)" fill="none" stroke-width=".95">
+        <use href="#wave"/><use href="#wave" y="6.5"/><use href="#wave" y="13"/>
+        <use href="#wave" y="19.5"/><use href="#wave" y="26"/>
+      </g>
+    </g>
+  </g>
+</svg>

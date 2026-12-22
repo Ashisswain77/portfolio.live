@@ -1,14 +1,16 @@
 const all = selector => [...document.querySelectorAll(selector)];
 const one = selector => document.querySelector(selector);
-const art = all('.art');
 const dialog = one('dialog[aria-labelledby="case-title"]');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const number = index => String(index + 1).padStart(2, '0');
 const animate = () => motion.matches && window.gsap;
-const cards = all('.card');
+const cards = all('.project-card');
 
 const projects = [
   {
+    title: 'SpeechEngine',
+    category: 'Text to speech',
+    description: 'Turn text into audio, choose a voice and language, and replay saved passages from your library.',
     stack: 'React, Node.js, Express, Supabase and PostgreSQL',
     challenge: 'How can someone listen to a passage again without generating the audio twice?',
     learning: 'Voice and language choices shape the first listen. Private history and favorites make the next one easier.',
@@ -16,6 +18,9 @@ const projects = [
     github: 'https://github.com/Ashisswain77/Speech-Engine',
   },
   {
+    title: 'SpendWise',
+    category: 'Personal finance',
+    description: 'Track spending, plan a monthly budget, and see how each transaction affects your savings goals.',
     stack: 'React, Express, MongoDB and Clerk',
     challenge: 'How can a person see what a single transaction means for their monthly budget and savings goals?',
     learning: 'The same ledger can show individual purchases and progress toward a goal. Clerk authentication keeps each person’s records separate.',
@@ -23,6 +28,9 @@ const projects = [
     github: 'https://github.com/Ashisswain77/spendwise',
   },
   {
+    title: 'Resumind',
+    category: 'AI résumé review',
+    description: 'Compare your résumé with a job description and get AI feedback tailored to the role.',
     stack: 'TypeScript, React Router and Puter.js',
     challenge: 'How can applicants tell which parts of their résumé need attention for a specific job?',
     learning: 'An applicant tracking system score gives a starting point. Suggestions tied to the job description give the applicant something concrete to revise.',
@@ -31,8 +39,7 @@ const projects = [
   },
 ].map((project, index) => ({
   ...project,
-  title: cards[index].querySelector('.name').textContent,
-  image: art[index].querySelector('img'),
+  image: cards[index].querySelector('.project-window img'),
 }));
 
 function openCase(project) {
@@ -65,116 +72,330 @@ function openCase(project) {
   }
 }
 
-let active = 0;
-function show(index) {
-  active = (index + projects.length) % projects.length;
-  art.forEach((button, i) => {
-    const position = ['front', 'right', 'left'][(i - active + art.length) % art.length];
-    button.className = 'art ' + position;
-    button.setAttribute(
-      'aria-label',
-      (active === i ? 'Open case study, ' : 'Show artwork, ') + projects[i].title
-    );
-    button.setAttribute('aria-haspopup', active === i ? 'dialog' : 'false');
-  });
-  one('.controls span').textContent = number(active) + ' / ' + number(art.length - 1);
-}
-show(0);
-projects.forEach((project, index) => {
-  art[index].onclick = () => (active === index ? openCase(project) : show(index));
-  cards[index].onclick = () => openCase(project);
-});
-one('.controls button:first-child').onclick = () => show(active - 1);
-one('.controls button:last-child').onclick = () => show(active + 1);
-one('.carousel').onkeydown = event => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    show(active + (event.key === 'ArrowLeft' ? -1 : 1));
-    if (art.includes(event.target)) art[active].focus({ preventScroll: true });
-  }
-};
-
-// A horizontal swipe changes the front card. Leave vertical scrolling to the browser.
+const work = one('#work');
 const deck = one('.deck');
-let start;
-let pointerHandled = false;
-deck.onpointerdown = event => {
-  start = event.isPrimary ? event : null;
-  pointerHandled = false;
-};
-deck.onpointercancel = () => {
-  start = null;
-};
-deck.onpointerup = event => {
-  if (event.pointerId !== start?.pointerId) return;
-  const distance = event.clientX - start.clientX;
-  const vertical = event.clientY - start.clientY;
-  const button = start.target.closest('.art');
-  if (Math.abs(distance) > Math.max(36, Math.abs(vertical))) {
-    pointerHandled = true;
-    show(active + (distance < 0 ? 1 : -1));
-  } else if (button && event.pointerType === 'touch' && Math.hypot(distance, vertical) < 10) {
-    // A quick flick can suppress the next native click. Activate a tap once on release.
-    pointerHandled = true;
-    button.focus({ preventScroll: true });
-    button.click();
-  }
-  start = null;
-};
-deck.addEventListener(
-  'click',
-  event => {
-    if (pointerHandled && event.detail) event.stopPropagation();
-  },
-  true
-);
+const count = projects.length;
+let active = count - 1;
+let drag, deckMotion;
 
-const views = all('.switcher button');
-views.forEach((button, index) => {
-  button.onclick = () => {
-    if (button.getAttribute('aria-pressed') === 'true') return;
-    views.forEach(item => item.setAttribute('aria-pressed', item === button));
-    const grid = one('#projects');
-    const stack = one('#stack');
-    grid.hidden = index === 2;
-    stack.hidden = !grid.hidden;
-    grid.classList.toggle('list', index === 1);
-    if (animate()) {
-      gsap.fromTo(
-        grid.hidden ? stack : cards,
-        { opacity: 0.35, y: 10 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.35,
-          stagger: 0.05,
-          overwrite: true,
-          clearProps: 'opacity,transform',
-        }
-      );
+const canDrag = window.gsap && window.Draggable && window.InertiaPlugin;
+if (canDrag) gsap.registerPlugin(Draggable, InertiaPlugin);
+else one('.drag-hint').remove();
+
+// Overlay captions in one grid cell so the links and arrows stay put during a crossfade.
+const captions = projects.map((project, index) => {
+  const info = one('#project-caption').content.firstElementChild.cloneNode(true);
+  info.querySelector('.project-title').textContent =
+    number(index) + ' — ' + project.title + ' / ' + project.category;
+  info.querySelector('.work-link').onclick = () => openCase(project);
+  info.querySelector('p').textContent = project.description;
+  info.querySelector('.project-stack').textContent = '{' + project.stack.replace(' and ', ', ') + '}';
+  info.querySelector('.live-site').href = project.live;
+  info.querySelector('.source-code').href = project.github;
+  one('.project-captions').append(info);
+  cards[index].onclick = () => index === active ? openCase(project) : selectProject(index);
+  return info;
+});
+
+function describeProject() {
+  cards.forEach((card, index) => {
+    const front = index === active;
+    const name = number(index) + ' / ' + projects[index].title;
+    card.setAttribute('aria-label', front ? 'Open ' + name + ' case study' : 'Show ' + name);
+    card.setAttribute('aria-haspopup', front ? 'dialog' : 'false');
+    captions[index].inert = !front;
+  });
+  one('.controls span').textContent = number(active) + ' / ' + number(count - 1);
+}
+
+function positionFor(index) {
+  const slot = index === active ? 0 : index === (active + 1) % count ? -1 : 1;
+  return {
+    '--slot': slot, '--open': slot ? 0 : 1,
+    x: 0, y: 0, yPercent: slot ? 10 : 0,
+    rotation: slot * 8, rotationY: 0, scale: slot ? .9 : 1,
+  };
+}
+
+function placeDeck() {
+  cards.forEach((card, index) => {
+    const pose = positionFor(index);
+    const front = index === active;
+    card.style.zIndex = front ? 2 : 1;
+    captions[index].style.opacity = front ? 1 : 0;
+    if (window.gsap) gsap.set(card, pose);
+    else {
+      card.style.setProperty('--slot', pose['--slot']);
+      card.style.setProperty('--open', pose['--open']);
+      card.style.transform = 'translateY(' + pose.yPercent + '%) rotate(' + pose.rotation + 'deg) scale(' + pose.scale + ')';
     }
+  });
+}
+
+// The browser can dispatch a click after the dragged card has changed places.
+let draggedCard = false;
+deck.addEventListener('pointerdown', () => { draggedCard = false; }, true);
+deck.addEventListener('click', event => {
+  if (draggedCard && event.detail) event.stopPropagation();
+}, true);
+
+function enableCardDrag() {
+  if (!canDrag) return;
+  const card = cards[active];
+  [drag] = Draggable.create(card, {
+    type: 'x,y', edgeResistance: .65, zIndexBoost: false, minimumMovement: 5,
+    cursor: 'grab', activeCursor: 'grabbing', allowEventDefault: true,
+    onPress() {
+      const width = card.offsetWidth;
+      this.applyBounds({ minX: -width, maxX: width, minY: -width / 2, maxY: width / 2 });
+    },
+    onDragStart() { draggedCard = true; },
+    onDrag() {
+      if (motion.matches) gsap.set(card, { rotation: this.x * .05, rotationY: this.x * -.025 });
+    },
+    onDragEnd() {
+      const vx = InertiaPlugin.getVelocity(card, 'x');
+      const vy = InertiaPlugin.getVelocity(card, 'y');
+      const threshold = Math.min(120, card.offsetWidth * .24);
+      const flick = Math.abs(this.x) > 18 && Math.abs(vx) > 650 && this.x * vx > 0;
+      const cancelled = this.pointerEvent.type.includes('cancel');
+      if (!cancelled && (Math.hypot(this.x, this.y) >= threshold || flick)) {
+        const direction = Math.sign(this.x || this.y);
+        selectProject(active + direction, { direction, vx, vy, y: this.y });
+      } else {
+        gsap.to(card, { ...positionFor(active), duration: animate() ? .42 : 0, ease: 'back.out(1.4)' });
+      }
+    },
+  });
+}
+
+function selectProject(index, toss) {
+  if (drag?.isPressed) return;
+  deckMotion?.progress(1);
+  drag?.kill();
+  const previous = active;
+  const focusCard = cards.includes(document.activeElement) || captions[previous].contains(document.activeElement);
+  active = (index + count) % count;
+  describeProject();
+  if (focusCard) cards[active].focus({ preventScroll: true });
+
+  if (!animate()) {
+    placeDeck();
+    enableCardDrag();
+    return;
+  }
+
+  const outgoing = cards[previous];
+  deckMotion = gsap.timeline({ onComplete: enableCardDrag });
+  deckMotion.to(captions[previous], { opacity: 0, duration: .16 }, 0)
+    .to(captions[active], { opacity: 1, duration: .28 }, .1);
+
+  // Carry the release velocity out past the viewport, then tuck the cover behind the new front.
+  if (toss) {
+    const { direction, vx, vy, y } = toss;
+    const exit = direction * (innerWidth / 2 + outgoing.offsetWidth);
+    deckMotion.set(outgoing, { zIndex: 3 }, 0)
+      .to(outgoing, {
+        inertia: {
+          x: { velocity: vx, end: exit },
+          y: { velocity: vy, end: y + gsap.utils.clamp(-150, 150, vy * .12) },
+          duration: .32,
+        },
+        rotation: direction * 26, duration: .32,
+      }, 0)
+      .set(outgoing, { x: 0, y: 0, scale: .75, rotation: 0, '--open': 0, zIndex: 1 }, .32);
+  }
+
+  cards.forEach((card, i) => {
+    const front = i === active;
+    const thrown = toss && card === outgoing;
+    if (!thrown) card.style.zIndex = front ? 2 : card === outgoing ? 1 : 0;
+    deckMotion.to(card, {
+      ...positionFor(i), duration: front ? .58 : .42, ease: front ? 'back.out(1.4)' : 'power3.out',
+    }, thrown ? .32 : front && toss ? .1 : 0);
+  });
+}
+
+one('.controls button:first-child').onclick = () => selectProject(active - 1);
+one('.controls button:last-child').onclick = () => selectProject(active + 1);
+work.onkeydown = event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  selectProject(active + (event.key === 'ArrowLeft' ? -1 : 1));
+};
+motion.addEventListener('change', () => {
+  deckMotion?.progress(1);
+  if (!drag?.isPressed) placeDeck();
+});
+describeProject();
+placeDeck();
+enableCardDrag();
+
+// Keep touch scrolling native. Suppress the click that follows a mouse drag.
+function enableRailDrag(rail) {
+  let start, dragged;
+  rail.onpointerdown = event => {
+    if (rail.scrollWidth <= rail.clientWidth || !event.isPrimary || event.button !== 0 || event.pointerType !== 'mouse') return;
+    start = event;
+    dragged = false;
+  };
+  rail.onpointermove = event => {
+    if (start?.pointerId !== event.pointerId) return;
+    const dx = event.clientX - start.clientX;
+    const dy = event.clientY - start.clientY;
+    if (!dragged && Math.hypot(dx, dy) < 6) return;
+    if (!dragged) {
+      rail.setPointerCapture(event.pointerId);
+      rail.classList.add('dragging');
+      dragged = true;
+    }
+    rail.scrollLeft -= dx;
+    start = event;
+  };
+  rail.onpointerup = rail.onpointercancel = () => {
+    rail.classList.remove('dragging');
+    start = null;
+  };
+  rail.addEventListener('click', event => {
+    if (event.detail && dragged) event.stopImmediatePropagation();
+    dragged = false;
+  }, true);
+}
+
+// Horizontal on wide screens, a vertical trail in the document on phones.
+const timeline = one('.timeline');
+const moments = all('.timeline li');
+const chapterDetail = one('#chapter-detail');
+const [previousChapter, nextChapter] = all('.journey-controls button');
+const stacked = matchMedia('(max-width: 720px)');
+const lastChapter = moments.length - 1;
+let highlighted = -1;
+let navigating = false;
+
+function showProgress(index) {
+  if (index === highlighted) return;
+  const old = moments[highlighted];
+  old?.classList.remove('in-view');
+  old?.removeAttribute('aria-current');
+  moments[index].classList.add('in-view');
+  moments[index].setAttribute('aria-current', 'step');
+  highlighted = index;
+  timeline.style.setProperty('--chapter', index);
+  previousChapter.setAttribute('aria-disabled', index === 0);
+  nextChapter.setAttribute('aria-disabled', index === lastChapter);
+}
+
+function trackChapters() {
+  if (navigating) return;
+  const extent = timeline.scrollWidth - timeline.clientWidth;
+  const progress = extent > 0 ? timeline.scrollLeft / extent : 0;
+  showProgress(Math.round(Math.min(1, Math.max(0, progress)) * lastChapter));
+}
+
+function trackStack() {
+  const bounds = timeline.getBoundingClientRect();
+  if (bounds.bottom < 0 || bounds.top > innerHeight) return;
+  // Follow the print nearest the centre, even when captions wrap.
+  const centre = innerHeight / 2;
+  let previous = 0;
+  for (const [index, item] of moments.entries()) {
+    const box = item.getBoundingClientRect();
+    const middle = box.top + box.height / 2;
+    if (middle >= centre) {
+      showProgress(index && centre - previous < middle - centre ? index - 1 : index);
+      return;
+    }
+    previous = middle;
+  }
+  showProgress(lastChapter);
+}
+
+function goToChapter(index) {
+  if (!moments[index]) return;
+  const behavior = motion.matches ? 'smooth' : 'instant';
+  if (stacked.matches) {
+    moments[index].scrollIntoView({ behavior, block: 'center' });
+  } else {
+    // Pick the nearest whole-card stop as the light traverses the row.
+    const pitch = moments[1].offsetLeft - moments[0].offsetLeft;
+    const extent = timeline.scrollWidth - timeline.clientWidth;
+    const column = Math.round((index / lastChapter) * (extent / pitch));
+    const left = moments[column].offsetLeft - moments[0].offsetLeft;
+    showProgress(index);
+    // A rounded column offset may differ from the scroll limit by one pixel.
+    if (Math.abs(left - timeline.scrollLeft) <= 1) return;
+    navigating = true;
+    timeline.scrollTo({ left, behavior });
+  }
+}
+
+function openChapter(item, index) {
+  const story = chapterDetail.querySelector('.chapter-story');
+  chapterDetail.querySelector('small').textContent = number(index) + ' / ' + item.querySelector('small').textContent;
+  chapterDetail.querySelector('img').src = item.querySelector('img').src;
+  one('#chapter-title').textContent = item.querySelector('h3').textContent;
+  story.replaceChildren(item.querySelector('template').content.cloneNode(true));
+  const apps = story.querySelector('[data-live-projects]');
+  if (apps) {
+    for (const project of projects) {
+      const link = document.createElement('a');
+      link.href = project.live;
+      link.textContent = project.title + ' ↗';
+      apps.append(link);
+    }
+  }
+  chapterDetail.showModal();
+  chapterDetail.scrollTop = 0;
+  if (animate()) {
+    gsap.fromTo(chapterDetail, { y: 14, opacity: 0 }, {
+      y: 0, opacity: 1, duration: .27, overwrite: true, clearProps: 'opacity,transform',
+    });
+  }
+}
+
+moments.forEach((item, index) => {
+  const heading = item.querySelector('h3');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.textContent = heading.textContent;
+  heading.replaceChildren(button);
+  button.onclick = () => openChapter(item, index);
+  button.onfocus = () => {
+    if (button.matches(':focus-visible') && !stacked.matches) goToChapter(index);
+  };
+  button.onkeydown = event => {
+    const target = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: lastChapter }[event.key];
+    if (target == null || !moments[target]) return;
+    event.preventDefault();
+    moments[target].querySelector('button').focus({ preventScroll: true });
+    if (stacked.matches) goToChapter(target);
   };
 });
+chapterDetail.onclick = event => {
+  if (event.target !== chapterDetail) return;
+  const rect = chapterDetail.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) chapterDetail.close();
+};
 
-// Follow the most recent moment to reach the upper third of the viewport.
-const moments = all('.timeline li');
-const counter = one('.journey-index');
-const timeline = one('.timeline');
-counter.lastElementChild.textContent = number(moments.length - 1);
-counter.hidden = false;
-let highlighted = -1;
-function highlightMoment() {
-  const line = Math.min(innerHeight * 0.3, 240);
-  const bounds = timeline.getBoundingClientRect();
-  if (highlighted !== -1 && (bounds.bottom < 0 || bounds.top > innerHeight)) return;
-  const index = Math.max(0, moments.findLastIndex(item => item.getBoundingClientRect().top <= line));
-  if (highlighted === index) return;
-  moments[highlighted]?.classList.remove('in-view');
-  moments[index].classList.add('in-view');
-  highlighted = index;
-  counter.firstElementChild.textContent = number(index);
-  counter.style.setProperty('--progress', (index + 1) / moments.length);
+one('.journey-controls').hidden = false;
+showProgress(0);
+previousChapter.onclick = () => goToChapter(highlighted - 1);
+nextChapter.onclick = () => goToChapter(highlighted + 1);
+enableRailDrag(timeline);
+// A direct swipe, drag or wheel gesture takes over from the chapter buttons.
+for (const event of ['pointerdown', 'wheel', 'scrollend']) {
+  timeline.addEventListener(event, () => { navigating = false; }, { passive: true });
 }
+timeline.addEventListener('scroll', () => {
+  if (!stacked.matches) trackChapters();
+}, { passive: true });
+new ResizeObserver(() => {
+  navigating = false;
+  if (stacked.matches) trackStack();
+  else trackChapters();
+}).observe(timeline);
 
 // Map by anchor, so navigation remains accurate if sections move.
 const links = all('nav a');
@@ -185,7 +406,7 @@ function placeIndicator(link) {
   indicator.style.transform = 'translateX(' + link.offsetLeft + 'px)';
 }
 function highlight() {
-  highlightMoment();
+  if (stacked.matches) trackStack();
   const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const index = bottom
     ? sections.length - 1
@@ -231,7 +452,31 @@ one('#message').onsubmit = event => {
     'mailto:' + address.textContent + '?subject=Portfolio%20inquiry&body=' + encodeURIComponent(body);
 };
 
-one('#year').textContent = new Date().getFullYear();
+// The footer follows Bhubaneswar's calendar, regardless of the visitor's time zone.
+const bhubaneswar = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Kolkata', timeZoneName: 'longOffset',
+  weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
+});
+const clock = one('#local-clock');
+const calendar = one('#local-date');
+let clockTimer;
+function updateFooterClock() {
+  clearTimeout(clockTimer);
+  if (document.hidden) return;
+  const now = new Date();
+  const parts = Object.fromEntries(bhubaneswar.formatToParts(now).map(({ type, value }) => [type, value]));
+  clock.dateTime = now.toISOString();
+  clock.textContent = `${parts.hour}:${parts.minute}:${parts.second} ${parts.dayPeriod}`;
+  const date = `${parts.weekday}, ${parts.month} ${parts.day}, ${parts.year} (${parts.timeZoneName})`;
+  if (calendar.textContent !== date) {
+    calendar.textContent = date;
+    one('#year').textContent = parts.year;
+  }
+  clockTimer = setTimeout(updateFooterClock, 1000 - now.getMilliseconds());
+}
+updateFooterClock();
+document.addEventListener('visibilitychange', updateFooterClock);
 
 if (window.gsap) {
   gsap.matchMedia().add(motion.media, context => {
@@ -241,17 +486,18 @@ if (window.gsap) {
       .from('#title span', { yPercent: 8, opacity: 0, duration: 0.7, stagger: 0.06 }, 0.08)
       .from('.role, .byline', { opacity: 0, duration: 0.45 }, 0.2);
     context.add('reveal', target => {
-      if (target.matches('.preview')) {
-        gsap.fromTo(
-          target,
-          { clipPath: 'inset(0% 0% 20%)' },
-          {
-            clipPath: 'inset(0% 0% 0%)',
-            duration: 0.85,
-            ease: 'power3.out',
-            clearProps: 'clipPath',
-          }
-        );
+      if (target.matches('.timeline li')) {
+        const index = moments.indexOf(target);
+        const delay = stacked.matches ? 0 : (index % 4) * .09;
+        gsap.from(target, {
+          y: index % 2 ? 36 : -14,
+          opacity: 0,
+          delay,
+          duration: .85,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+        gsap.delayedCall(.24 + delay * 3, () => target.classList.add('lit'));
       } else {
         gsap.from(target, {
           opacity: 0,
@@ -269,9 +515,12 @@ if (window.gsap) {
         context.reveal(target);
       });
     });
-    all('.preview, section h2, .bio, #off-the-clock > div, .timeline li').forEach(element => {
+    all('section h2, .bio, #off-the-clock > div, .timeline li').forEach(element => {
       observer.observe(element);
     });
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      moments.forEach(item => item.classList.remove('lit'));
+    };
   });
 }

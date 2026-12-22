@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" fill="none">
+  <title>Silicon University campus pass and event management lanyard</title>
+  <defs>
+    <linearGradient id="paper" x2=".6" y2="1">
+      <stop stop-color="#fffef6"/>
+      <stop offset="1" stop-color="#f0e5cb"/>
+    </linearGradient>
+    <linearGradient id="brass" x2="1" y2=".15">
+      <stop stop-color="#785424"/>
+      <stop offset=".36" stop-color="#deb56c"/>
+      <stop offset=".74" stop-color="#ac772b"/>
+      <stop offset="1" stop-color="#8b5c22"/>
+    </linearGradient>
+    <linearGradient id="clip" x2=".25" y2="1">
+      <stop stop-color="#aaa999"/>
+      <stop offset=".28" stop-color="#f7f6e8"/>
+      <stop offset=".54" stop-color="#b2b09f"/>
+      <stop offset=".86" stop-color="#848579"/>
+      <stop offset="1" stop-color="#dedccd"/>
+    </linearGradient>
+    <pattern id="code" width="21" height="18" patternUnits="userSpaceOnUse">
+      <path d="M1 0v18m5 0V0m7 0v18" stroke="#354536" stroke-width="1.3"/>
+      <path d="M3 0v18m8 0V0m9 0v18" stroke="#354536" stroke-width=".6"/>
+      <path d="M9 0v18m8 0V0" stroke="#354536" stroke-width="2.1"/>
+    </pattern>
+    <filter id="lift" x="-.15" y="-.15" width="1.3" height="1.3">
+      <feDropShadow dx="0" dy="2.3" stdDeviation="2.1" flood-color="#5f4323" flood-opacity=".24"/>
+    </filter>
+    <g id="clasp" stroke="#4d5144" fill="none">
+      <rect x="-12" y="-9" width="24" height="12" rx="4" stroke-width="2.2"/>
+      <rect x="-6" y="-3" width="12" height="22" rx="1.5" fill="url(#clip)"/>
+      <circle cy="6" r="3" fill="#e7e4cd"/>
+    </g>
+  </defs>
+  <g transform="translate(9 28) rotate(-4 105 54)" font-family="Arial,sans-serif" fill="#1f3123">
+    <g filter="url(#lift)">
+      <rect width="212" height="108" rx="7" fill="url(#paper)" stroke="#8f7956"/>
+      <path d="M1 9a8 8 0 0 1 8-8h2v106H9a8 8 0 0 1-8-8Z" fill="url(#brass)"/>
+      <rect x="92" y="9" width="28" height="5" rx="2.5" fill="#d0c4a8" stroke="#756f5e"/>
+      <text x="21" y="39" font-weight="bold" font-size="19" letter-spacing="1">SILICON</text>
+      <text x="21" y="58" font-weight="bold" font-size="16.5">UNIVERSITY</text>
+      <path d="M22 66h100" stroke="#a98956"/>
+      <text x="22" y="78" font-size="9.5" letter-spacing="1.65">CAMPUS PASS</text>
+      <rect x="22" y="86" width="99" height="13" fill="url(#code)"/>
+      <g transform="translate(163 44)" fill="#fff6dd" stroke="#796039">
+        <path d="M-24-22h48v24q0 16-24 26Q-24 18-24 2Z" fill="#e0c292"/>
+        <path d="M-20-18h40V2Q20 15 0 24-20 15-20 2Z" stroke-width=".7"/>
+        <path d="M-13-4 0-13 13-4Zm1 2h24M-13 10h26M-15 13h30" stroke-width="1.4"/>
+        <path d="M-9 0v8m6-8v8M3 0v8m6-8v8" stroke-width="3"/>
+      </g>
+      <rect x="132" y="80" width="44" height="18" rx="2" fill="#445d47"/>
+      <text x="154" y="93" text-anchor="middle" font-size="11" font-weight="bold" letter-spacing="1.5" fill="#fff9e4">2022</text>
+    </g>
+    <g transform="translate(106 -11)" filter="url(#lift)">
+      <use href="#clasp"/>
+      <rect x="-10" y="13" width="20" height="9" rx="1" fill="url(#clip)" stroke="#4d5144"/>
+      <path d="M-7 17H7" stroke="#767968"/>
+    </g>
+  </g>
+
+  <path d="M207 0h16l27 49-11 6Z" fill="#89602b" stroke="#79521e"/>
+  <path d="M262 0h16l-31 57-11-7Z" fill="url(#brass)" stroke="#805425"/>
+  <path d="m211 0 26 49m29-49-24 45m32-45-27 50" stroke="#f4d290" stroke-dasharray="2 2" opacity=".75"/>
+  <g transform="translate(240 48) rotate(12)" filter="url(#lift)">
+    <g transform="translate(-36 11)" font-family="Arial,sans-serif" text-anchor="middle">
+      <rect width="72" height="82" rx="4" fill="url(#paper)" stroke="#765d38"/>
+      <rect x="25" y="5" width="22" height="4" rx="2" fill="#c5b293" stroke="#735c45"/>
+      <path d="M1 16h70" stroke="#ad925f" stroke-width=".7"/>
+      <text x="36" y="31" font-size="13" font-weight="bold" letter-spacing="2" fill="#263d2b">EVENT</text>
+      <text x="36" y="42" font-size="8.3" font-weight="bold" fill="#263d2b">MANAGEMENT</text>
+      <path d="M7 50h58v25H7z" fill="#ac6a1f"/>
+      <path d="M25 63l5-4v8l-5-4h-4m26 0-5-4v8l5-4h4m-15-8v16m-3-15v14m6-14v14" stroke="#fff6dc" stroke-width="1.4" stroke-linejoin="round"/>
+    </g>
+    <use href="#clasp"/>
+  </g>
+</svg>

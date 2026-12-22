@@ -502,37 +502,7 @@
     };
   });
 
-  // Use native touch scrolling on the poster rail. A drag must never open the detail dialog.
-  function enablePosterDrag(rail) {
-    let start, dragged;
-    rail.onpointerdown = event => {
-      if (!event.isPrimary || event.button !== 0 || event.pointerType !== 'mouse') return;
-      start = event;
-      dragged = false;
-    };
-    rail.onpointermove = event => {
-      if (start?.pointerId !== event.pointerId) return;
-      const dx = event.clientX - start.clientX;
-      const dy = event.clientY - start.clientY;
-      if (!dragged && Math.hypot(dx, dy) < 6) return;
-      if (!dragged) {
-        rail.setPointerCapture(event.pointerId);
-        rail.classList.add('dragging');
-        dragged = true;
-      }
-      rail.scrollLeft -= dx;
-      start = event;
-    };
-    rail.onpointerup = rail.onpointercancel = () => {
-      rail.classList.remove('dragging');
-      start = null;
-    };
-    rail.addEventListener('click', event => {
-      if (event.detail && dragged) event.stopImmediatePropagation();
-      dragged = false;
-    }, true);
-  }
-  enablePosterDrag(rail);
+  enableRailDrag(rail);
 
   root.hidden = false;
   document.querySelector('.personal-link').hidden = false;
