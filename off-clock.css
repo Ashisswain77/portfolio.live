@@ -8,11 +8,11 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(70px, 7.5vw, 118px) 9%;
 }
-#off-title, .listening, .cinema, .library {
+#off-title, .listening, .library {
   grid-column: 1 / -1;
   min-width: 0;
 }
-.reel-controls:not([hidden]), .track-row, .record-picker, .cinema-picker, .item-controls:not([hidden]), .playlists, .transport {
+.track-row, .record-picker, .playlists, .transport {
   display: flex;
   align-items: center;
 }
@@ -22,20 +22,20 @@
   line-height: 1.05;
   letter-spacing: -.045em;
 }
-#off-the-clock :where(.listening, .cinema) h4 {
+#off-the-clock :where(.listening) h4 {
   font-size: clamp(30px, 3vw, 46px);
   letter-spacing: -.04em;
   line-height: 1.08;
   margin: 0;
 }
-#off-the-clock :where(.listening, .cinema) p {
+#off-the-clock :where(.listening) p {
   color: var(--muted);
   font-size: clamp(15px, 1.14vw, 18px);
   line-height: 1.45;
   max-width: 45ch;
   text-wrap: pretty;
 }
-#off-the-clock :where(.listening, .cinema) button {
+#off-the-clock :where(.listening) button {
   min-height: 44px;
 }
 #off-the-clock :is(#apple-track, .playlists a) {
@@ -62,13 +62,13 @@
   gap: clamp(22px, 3vw, 50px);
   margin-bottom: 14px;
 }
-:is(.record-picker, .cinema-picker) button {
+.record-picker button {
   font-size: clamp(18px, 1.65vw, 26px);
   font-weight: 560;
   letter-spacing: -.025em;
   color: var(--muted);
 }
-:is(.record-picker, .cinema-picker) button:is([aria-pressed="true"], :hover) {
+.record-picker button:is([aria-pressed="true"], :hover) {
   color: var(--ink);
   text-decoration: underline var(--accent) 2px;
   text-underline-offset: 6px;
@@ -80,7 +80,7 @@
   position: relative;
   margin: clamp(32px, 3.2vw, 54px) auto 26px;
 }
-.record-stage, #item-art { touch-action: pan-y pinch-zoom; user-select: none; }
+.record-stage { touch-action: pan-y pinch-zoom; user-select: none; }
 .record-stage::before, .record-stage::after, .sleeve {
   position: absolute;
   width: 59%;
@@ -144,7 +144,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .playing .disc { animation: rotate-disc 3.6s linear infinite; }
 }
-.jacket, .poster {
+.jacket {
   display: block;
   position: relative;
   container-type: inline-size;
@@ -291,118 +291,12 @@
 }
 .playlists span { color: var(--muted); margin-right: auto; }
 .playlists a { display: inline-flex; align-items: center; min-height: 44px; }
-/* Keep room for both arrows as collections change. */
-.cinema, .library { scroll-margin-top: 100px; }
-.cinema-heading {
-  display: grid;
-  grid-template-columns: 1fr auto 88px;
-  align-items: center;
-  gap: 4%;
-}
-.cinema-heading p { margin-top: 12px; }
-.cinema-picker { gap: clamp(20px, 2.6vw, 46px); }
-.reel-controls button, .item-controls button { width: 44px; font: 26px Arial, sans-serif; }
-.reel-controls button:hover { background: var(--ink); color: var(--studio); }
-#posters {
-  position: relative;
-  display: flex;
-  gap: 2%;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 6px;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  margin: 4px 0 -24px;
-  padding: 26px 6px;
-  user-select: none;
-}
-#posters.dragging { scroll-snap-type: none; }
-#posters button {
-  flex: 0 0 21%;
-  scroll-snap-align: start;
-  text-align: left;
-  align-self: flex-start;
-}
-#posters.directors button { flex-basis: 23.5%; }
-#posters.dragging button { cursor: grabbing; }
-#posters button:focus-visible { outline-offset: 2px; }
-.poster {
-  aspect-ratio: 2/3;
-  background: var(--ink);
-  color: var(--studio);
-  transition: transform .28s;
-}
-.poster.director-photo { aspect-ratio: 3/2; }
-.poster-caption {
-  display: flex;
-  gap: 8px;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-top: 14px;
-  line-height: 1.2;
-}
-.poster-caption strong {
-  font-size: clamp(17px, 1.42vw, 23px);
-  font-weight: 610;
-  letter-spacing: -.03em;
-}
-.poster-caption small { font-size: 14px; color: var(--muted); }
-.directors .poster-caption small { color: var(--accent); font-size: 18px; }
-.poster b {
-  position: absolute;
-  inset: 5%;
-  display: grid;
-  place-items: center;
-  font: italic 16cqw/1 Instrument, serif;
-  text-wrap: balance;
-}
-.poster img {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-.director-photo img { object-position: 50% 31%; }
-.director-photo.wide img { object-fit: contain; object-position: center; background: var(--ink); }
-.director-photo.close-up img { object-position: 50% 16%; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #posters button:hover .poster { transform: translateY(-6px) rotate(-1.5deg); }
-  #posters button:nth-child(even):hover .poster { transform: translateY(-6px) rotate(1.5deg); }
-}
 
-/* Expanded views use the same ink background as the case studies. */
-#keepsake { width: min(92%, 800px); }
-#keepsake form { z-index: 1; }
-.item-view {
-  display: grid;
-  grid-template-columns: 41% minmax(0, 1fr);
-  align-items: center;
-  gap: 8%;
-  margin: 32px 0 20px;
-  clear: both;
-}
-#keepsake h2 {
-  font-size: clamp(32px, 3.6vw, 49px);
-  margin: 0 0 12px;
-  overflow-wrap: anywhere;
-}
-#keepsake #item-note { margin-top: 20px; color: var(--studio); }
-#item-source { margin-top: 16px; font-size: 14px; }
-#item-source a { text-decoration: underline; text-underline-offset: 3px; }
-#item-source a:first-child { display: inline-flex; align-items: center; min-height: 44px; color: var(--studio); }
-#item-art .poster { outline: 1px solid var(--sand); }
-#item-art .poster img { object-fit: contain; background: var(--ink); }
-#item-art .director-photo:has(img) { aspect-ratio: auto; }
-#item-art .director-photo img { position: relative; height: auto; }
-.item-controls { gap: 14px; justify-content: center; }
-#item-art { font-size: clamp(13px, 2.4vw, 21px); }
+.library { scroll-margin-top: 100px; }
 
 @media (max-width: 880px) {
-  #off-the-clock, .cinema, .library { scroll-margin-top: 10px; }
+  #off-the-clock, .library { scroll-margin-top: 10px; }
   #off-the-clock:not([hidden]), .listening { column-gap: 5%; }
-  #posters button, #posters.directors button { flex-basis: 29%; }
-  .cinema-heading { gap: 2%; }
   .track-row { gap: 10px; }
   .track-row small { font-size: 12px; }
   .playlists span { flex-basis: 100%; }
@@ -414,24 +308,10 @@
   .record-picker { gap: 0 28px; margin-bottom: 8px; }
   .music-grid { font-size: 14px; }
   .music-grid small { font-size: 13px; }
-  #posters { gap: 4%; }
-  #posters button { flex-basis: 42%; }
-  #posters.directors button { flex-basis: 62%; }
-  .cinema-heading { grid-template-columns: 1fr auto; gap: 12px 0; }
-  .cinema-heading > div:first-child { grid-column: 1 / -1; }
-  .cinema-picker { gap: clamp(12px, 4vw, 24px); }
-  .cinema-picker button { font-size: clamp(15px, 4.2vw, 18px); }
-  .poster-caption { flex-direction: column; gap: 4px; }
-  .directors .poster-caption { flex-direction: row; }
-  .item-view { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
-  #item-art { width: min(64%, 26svh); margin: auto; }
-  #item-art:has(.director-photo) { width: min(84%, 30svh); }
-  #keepsake #item-note { margin-top: 12px; }
 }
 @media (max-width: 370px) {
   .track-row { gap: 6px; }
   #preview-track { width: 44px; height: 44px; }
-  .reel-controls button { width: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #off-the-clock * { transition: none; }

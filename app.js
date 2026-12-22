@@ -72,7 +72,7 @@ function openCase(project) {
   }
 }
 
-const work = one('#work');
+const projectsSection = one('#projects');
 const deck = one('.deck');
 const count = projects.length;
 let active = count - 1;
@@ -87,7 +87,7 @@ const captions = projects.map((project, index) => {
   const info = one('#project-caption').content.firstElementChild.cloneNode(true);
   info.querySelector('.project-title').textContent =
     number(index) + ' — ' + project.title + ' / ' + project.category;
-  info.querySelector('.work-link').onclick = () => openCase(project);
+  info.querySelector('.project-link').onclick = () => openCase(project);
   info.querySelector('p').textContent = project.description;
   info.querySelector('.project-stack').textContent = '{' + project.stack.replace(' and ', ', ') + '}';
   info.querySelector('.live-site').href = project.live;
@@ -218,7 +218,7 @@ function selectProject(index, toss) {
 
 one('.controls button:first-child').onclick = () => selectProject(active - 1);
 one('.controls button:last-child').onclick = () => selectProject(active + 1);
-work.onkeydown = event => {
+projectsSection.onkeydown = event => {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
   selectProject(active + (event.key === 'ArrowLeft' ? -1 : 1));
