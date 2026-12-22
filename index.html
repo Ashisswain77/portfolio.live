@@ -20,6 +20,7 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header>
+      <span class="location">Bhubaneswar, India</span>
       <nav aria-label="Main">
         <span class="indicator" aria-hidden="true"></span>
         <a href="#home" aria-current="location">Home</a>
@@ -28,20 +29,26 @@
         <a href="#journey">Journey</a>
         <a href="#contact">Contact</a>
       </nav>
+      <a href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
     </header>
     <main id="main">
       <section id="home" aria-labelledby="title">
         <div class="intro">
           <h1 id="title"><span>Ashis</span> <span>Swain</span></h1>
-          <p class="role">Full-stack <em>Developer</em></p>
-          <img
-            class="headshot"
-            src="assets/ashis.jpg"
-            alt="Ashis Swain in profile"
-            width="1086"
-            height="1448"
-            fetchpriority="high"
-          />
+          <p class="role">
+            Full-stack <em>Developer</em>
+            <small>Web Engineering &amp; Digital Products</small>
+          </p>
+          <div class="portrait">
+            <img
+              class="headshot"
+              src="assets/ashis-original.jpg"
+              alt="Ashis Swain in profile"
+              width="960"
+              height="1280"
+              fetchpriority="high"
+            />
+          </div>
           <div class="byline">
             <p>I build web apps for listening to text, tracking spending and tailoring résumés.</p>
             <a href="#work">View work <span aria-hidden="true">↓</span></a>
@@ -135,30 +142,56 @@
         </div>
 
         <div id="off-the-clock" role="region" aria-labelledby="off-title" hidden>
-          <div class="off-heading">
-            <h3 id="off-title">Off the <em>clock</em></h3>
-            <p>Sample collection · Personal picks coming soon</p>
-          </div>
-          <div class="listening">
-            <h4>On repeat</h4>
-            <div class="record-picker" role="group" aria-label="Choose a record by genre"></div>
-            <button class="record-stage" type="button">
-              <span class="action-label">Next record. Current sleeve — </span>
-              <span class="platter"><span class="disc"></span></span>
-              <span class="sleeve"></span>
-            </button>
-            <div class="track-row">
-              <button id="preview-track" type="button">Play sample</button>
-              <div aria-live="polite" aria-atomic="true">
-                <strong id="track"></strong>
-                <small id="artist"></small>
+          <h3 id="off-title">Off the <em>clock</em></h3>
+          <div class="listening" role="group" aria-labelledby="music-title">
+            <div class="turntable">
+              <h4 id="music-title">On repeat</h4>
+              <p>Hip-hop · R&amp;B/Soul · Indie · Country</p>
+              <button class="record-stage" type="button" aria-label="Next record">
+                <span class="platter"><span class="disc"></span></span>
+                <span class="sleeve"></span>
+              </button>
+              <div class="track-row">
+                <div class="transport">
+                  <button type="button" aria-label="Previous track">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h2v16H4zm16 0v16L8 12z"/></svg>
+                  </button>
+                  <button type="button" id="preview-track" aria-label="Play preview">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
+                  </button>
+                  <button type="button" aria-label="Next track">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4h2v16h-2zM4 4v16l12-8z"/></svg>
+                  </button>
+                </div>
+                <div aria-live="polite" aria-atomic="true">
+                  <strong id="track"></strong>
+                  <small>90s preview · <a id="apple-track" target="_blank" rel="noopener noreferrer">Apple Music ↗</a></small>
+                </div>
+              </div>
+              <p id="preview-status" role="status"></p>
+              <audio id="preview-audio" preload="none"></audio>
+            </div>
+            <div class="music-shelf">
+              <div class="record-picker" role="group" aria-label="Browse favourite music">
+                <button type="button" aria-pressed="true" aria-controls="tracks">Tracks</button>
+                <button type="button" aria-pressed="false" aria-controls="albums">Albums</button>
+                <button type="button" aria-pressed="false" aria-controls="artists">Artists</button>
+              </div>
+              <div id="tracks" role="group" aria-label="Favourite tracks"></div>
+              <div id="albums" class="music-grid" role="group" aria-label="Favourite albums on Apple Music" hidden></div>
+              <div id="artists" class="music-grid" role="group" aria-label="Favourite artists on Apple Music" hidden></div>
+              <div class="playlists">
+                <span>My Apple Music playlists</span>
+                <a href="https://music.apple.com/in/playlist/r-b/pl.u-zPyLlJ5F8e1d4az" target="_blank" rel="noopener noreferrer">R&amp;B ↗</a>
+                <a href="https://music.apple.com/in/playlist/rap-time/pl.u-XkD04q0fg21NWEV" target="_blank" rel="noopener noreferrer">RAP TIME ↗</a>
               </div>
             </div>
-            <p id="record-note"></p>
-            <a id="spotify" hidden>Listen on Spotify ↗</a>
           </div>
           <div class="currently">
-            <h4>Currently</h4>
+            <div class="off-heading">
+              <h4>Currently</h4>
+              <p>Sample collection · Personal picks coming soon</p>
+            </div>
             <dl></dl>
           </div>
 
