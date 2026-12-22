@@ -60,46 +60,117 @@
       art: 'AMCArtistImages221/v4/67/28/88/672888f9-ed18-c353-8873-eabd049ae370/ami-identity-5220889b0ae102bdc4b0b3549da4382c-2025-07-21T02-00-38.393Z_cropped.png' },
   ];
 
-  // The other collections still contain fictional samples.
   const films = [
-    { title: 'Rain Check', genre: 'Noir', director: 'M. Roy', rating: 4, watches: 2,
-      note: 'One streetlamp, one empty road. The sound of steps just outside the frame does all the work.' },
-    { title: 'Elsewhere', genre: 'Sci-fi', director: 'R. Ali', rating: 5, watches: 3,
-      note: 'Every trip through the door costs a memory. Watch what disappears from the family photographs.' },
-    { title: 'Wild Lily', genre: 'Drama', director: 'L. Chen', rating: 4, watches: 1,
-      note: 'Two sisters tend the same garden in different decades. The cuts between summers are beautiful.' },
-    { title: 'Floor 9', genre: 'Mystery series', director: 'A. Shah', rating: 5, watches: 2,
-      note: 'Each episode follows a different tenant up the stairs. The last one finally takes the lift.' },
-    { title: 'Long Way Home', genre: 'Road movie', director: 'K. Bose', rating: 4, watches: 2,
-      note: 'The detour through the forest lasts ten minutes without dialogue. Just tyres, birds and a failing radio.' },
-    { title: 'Last Light', genre: 'Thriller', director: 'N. Rao', rating: 4, watches: 1,
-      note: 'A lighthouse keeper misses a single signal. By sunset, every passing boat has a different story.' },
+    {
+      title: 'Avengers: Endgame', year: 2019, genre: 'Superhero', credit: 'Directed by Anthony and Joe Russo',
+      poster: '0/0d/Avengers_Endgame_poster.jpg', page: 'Avengers:_Endgame',
+      note: 'Half the universe has disappeared. The surviving Avengers get one more chance to bring everyone back.',
+    },
+    {
+      title: 'Dune: Part Two', year: 2024, genre: 'Sci-fi', credit: 'Directed by Denis Villeneuve',
+      poster: '5/52/Dune_Part_Two_poster.jpeg', page: 'Dune:_Part_Two',
+      note: 'Among the Fremen, Paul learns to cross the desert without drawing a sandworm. Escaping the prophecy that follows him is harder.',
+    },
+    {
+      title: 'Rockstar', year: 2011, genre: 'Musical drama', credit: 'Directed by Imtiaz Ali',
+      poster: '6/68/Rockstar-Movie-Poster.jpg', page: 'Rockstar_(2011_film)',
+      note: 'Convinced that heartbreak will make him a better musician, Janardhan sets out to get his heart broken. Then he meets Heer.',
+    },
+    {
+      title: 'Ae Dil Hai Mushkil', year: 2016, genre: 'Romantic drama', credit: 'Directed by Karan Johar',
+      poster: 'e/ec/Ae_Dil_Hai_Mushkil.jpg', page: 'Ae_Dil_Hai_Mushkil',
+      note: 'Ayan and Alizeh bond over Bollywood songs and bad breakups. Their friendship gets complicated when they want different things from it.',
+    },
+    {
+      title: 'John Wick', year: 2014, genre: 'Action thriller', credit: 'Directed by Chad Stahelski',
+      poster: '9/98/John_Wick_TeaserPoster.jpg', page: 'John_Wick_(film)',
+      note: 'A stolen Mustang and a lost gift from his late wife pull a retired hitman back into New York’s criminal underworld.',
+    },
   ];
+  const shows = [
+    {
+      title: 'Loki', year: 2021, genre: 'Sci-fi', credit: 'Created by Michael Waldron',
+      poster: '478/1195717', page: '41007/loki',
+      note: 'Loki slips away with the Tesseract and lands in the custody of a bureaucracy that polices time itself.',
+    },
+    {
+      title: 'Breaking Bad', year: 2008, genre: 'Crime thriller', credit: 'Created by Vince Gilligan',
+      poster: '501/1253519', page: '169/breaking-bad',
+      note: 'After a cancer diagnosis, a chemistry teacher in Albuquerque goes into business with a former student. Their lab is a battered RV.',
+    },
+    {
+      title: 'Game of Thrones', year: 2011, genre: 'Fantasy', credit: 'Created by David Benioff and D. B. Weiss',
+      poster: '498/1245274', page: '82/game-of-thrones',
+      note: 'As the great houses of Westeros fight over the Iron Throne, an old threat stirs beyond the Wall.',
+    },
+    {
+      title: 'FROM', year: 2022, genre: 'Mystery horror', credit: 'Created by John Griffin',
+      poster: '621/1554646', page: '54723/from',
+      note: 'Every road out of town leads right back in. By sunset, everyone needs to be indoors.',
+    },
+    {
+      title: 'Suits', year: 2011, genre: 'Legal drama', credit: 'Created by Aaron Korsh',
+      poster: '393/983536', page: '172/suits',
+      note: 'Harvey Specter hires Mike Ross, a brilliant associate with a photographic memory and one problem. He never went to law school.',
+    },
+  ];
+  const filmmakers = [
+    {
+      title: 'Christopher Nolan', page: 'Christopher_Nolan',
+      file: 'b/b2/ChristopherNolan-byPhilipRomano_%28cropped%29.jpg', width: 500, photographer: 'PhilipRomano', license: '4.0',
+      works: 'Memento · Inception · Interstellar',
+      note: 'In Memento, the story runs backwards. In Inception, time stretches across layers of dreams. In Interstellar, a few hours cost years.',
+    },
+    {
+      title: 'Denis Villeneuve', page: 'Denis_Villeneuve',
+      file: 'd/d0/Denis_Villeneuve_at_the_Dune_Part_Three_fan_event%2C_Paris-03_%28cropped%29.jpg', width: 500, photographer: 'Elyot Boudart', license: '4.0',
+      works: 'Arrival · Blade Runner 2049 · Dune: Part Two',
+      note: 'A spacecraft hangs over a field. A lone figure walks through an orange haze. A sandworm breaks the surface. Villeneuve often lets scale tell the story.',
+    },
+    {
+      title: 'Russo Brothers', page: 'Russo_brothers', framing: 'wide',
+      file: 'f/f1/Joe_Russo_%26_Anthony_Russo_by_Gage_Skidmore.jpg', width: 960, photographer: 'Gage Skidmore', license: '3.0',
+      works: 'Captain America: The Winter Soldier · Avengers: Infinity War · Avengers: Endgame',
+      note: 'Anthony and Joe Russo went from directing episodes of Community to bringing dozens of Marvel characters together in a single battle.',
+    },
+    {
+      title: 'Peter Jackson', page: 'Peter_Jackson', framing: 'close-up',
+      file: '4/4a/Peter_Jackson_SDCC_2014.jpg', width: 330, photographer: 'Gage Skidmore', license: '2.0',
+      works: 'The Lord of the Rings · King Kong · The Hobbit',
+      note: 'Jackson combined New Zealand landscapes, intricate miniature sets and digital effects to build Middle-earth.',
+    },
+  ];
+
   const books = [
-    { title: 'The Quiet City', author: 'N. Day', note: 'A city sounds different when the narrator works the night shift.' },
-    { title: 'Small Hours', author: 'M. Das', note: 'Tiny essays on what happens between the last train and the first bus.' },
-    { title: 'Field Notes', author: 'S. Vale', note: 'Try sketching the same tree every week. The changes are easier to see on paper.', progress: 62 },
-    { title: 'Intervals', author: 'V. Sen', note: 'The spaces between notes can change an entire melody.' },
-    { title: 'Northbound', author: 'R. Bell', note: 'A journey told through letters that arrive in the wrong order.' },
-    { title: 'On Paper', author: 'D. Kapoor', note: 'An invitation to keep the messy first draft alongside the finished work.' },
-  ];
-  const souvenirs = [
-    { title: 'Night screening', kind: 'Cinema ticket', note: 'A stub from the midnight showing of Rain Check. Row G, seat 12, right beside the projector booth.' },
-    { title: 'Pocket Quest', kind: 'Game cartridge', note: 'A tiny world where the map changes with the music. The secret level starts when the drums drop out.' },
-    { title: 'Ink & Echo', kind: 'Comic · Issue 01', note: 'A comic about a sound engineer who can see echoes. Each sound gets its own shape in the margins.' },
-    { title: 'Margin notes', kind: 'Notebook', note: 'A little collection of match cuts. My favourite example here is a record spinning into a bicycle wheel.' },
-  ];
-  const photos = [
-    { title: 'Window seat', kind: 'Train ride', note: 'The last stretch before sundown, when the whole carriage turned gold.' },
-    { title: 'One more song', kind: 'Live music', note: 'The lights came back up for an encore and everyone knew the first line.' },
-    { title: 'Sunday pages', kind: 'Reading break', note: 'Three books, a sunny spot and a coffee that went cold somewhere around chapter two.' },
-  ];
-  const facts = [
-    'At 24 frames per second, one minute of film contains 1,440 frames.',
-    'A J-cut lets you hear the next scene before you see it.',
-    'A Foley artist recreates everyday sounds, like footsteps, in sync with the picture.',
-    'A flipbook creates movement by showing a slightly different drawing on each page.',
-    'In comics, the space between two panels is called the gutter.',
+    {
+      title: 'The Alchemist', author: 'Paulo Coelho', isbn: '9780062315007',
+      note: 'A shepherd named Santiago trades his flock for a chance to follow a recurring dream all the way to the Egyptian pyramids.',
+    },
+    {
+      title: 'The Discomfort Zone', author: 'Farrah Storr', isbn: '9780349415376',
+      cover: 'https://www.hachetteindia.com/Content/images/books/Large_Cover/9780349415376.jpg',
+      note: 'Storr breaks the idea of facing fear into small, everyday acts, like asking for honest feedback when you know it might sting.',
+    },
+    {
+      title: 'The Monk Who Sold His Ferrari', author: 'Robin Sharma', isbn: '9780062515674',
+      note: 'A lawyer returns from the Himalayas and tells an old colleague why he walked away from the life he spent years building.',
+    },
+    {
+      title: 'The Almanack of Naval Ravikant', author: 'Eric Jorgenson', isbn: '9781544514215',
+      note: 'Jorgenson gathers Naval Ravikant’s reflections on wealth and happiness, from choosing who to work with to deciding how to spend a free afternoon.',
+    },
+    {
+      title: 'The Metamorphosis', author: 'Franz Kafka', isbn: '9780553213690',
+      note: 'Gregor Samsa wakes up transformed into a giant insect. One of his first worries is how he’ll get to work on time.',
+    },
+    {
+      title: '13 Things Mentally Strong People Don’t Do', author: 'Amy Morin', isbn: '9780062358301',
+      note: 'Morin explores habits that can make setbacks harder to handle, including dwelling on the past and trying to please everyone.',
+    },
+    {
+      title: 'Harry Potter and the Philosopher’s Stone', author: 'J. K. Rowling', isbn: '9781408855652',
+      note: 'A letter from Hogwarts introduces Harry to a world of magic, his first real friends and a mystery hidden inside his new school.',
+    },
   ];
 
   const root = document.querySelector('#off-the-clock');
@@ -114,63 +185,109 @@
     return el;
   }
 
-  // The six poster scenes and three prints share one local contact sheet.
-  function scene(index) {
-    return `<span class="scene" style="--x:${index % 3 * 50}%;--y:${Math.floor(index / 3) * 50}%"></span>`;
+  function poster(item, expanded = false) {
+    let src;
+    if (item.file) {
+      const filename = item.file.split('/').pop();
+      src = `https://upload.wikimedia.org/wikipedia/commons/thumb/${item.file}/${item.width}px-${filename}`;
+    } else if (item.tv) {
+      const size = expanded ? 'original_untouched' : 'medium_portrait';
+      src = `https://static.tvmaze.com/uploads/images/${size}/${item.poster}.jpg`;
+    } else {
+      src = 'https://upload.wikimedia.org/wikipedia/en/' + item.poster;
+    }
+    const framing = item.file ? ' director-photo ' + (item.framing || '') : '';
+    return `<span class="poster${framing}" aria-hidden="true">
+      <b>${item.title}</b>
+      <img src="${src}" alt="" loading="${expanded ? 'eager' : 'lazy'}" draggable="false" referrerpolicy="no-referrer">
+    </span>`;
   }
-  const cinema = {
-    name: 'Screening', items: films,
-    art: (f, i) => `<span class="poster look-${i}">${scene(i)}<b>${f.title}</b><span>${f.genre}</span></span>`,
-    meta: f => `${f.genre} · Directed by ${f.director} · ${f.rating}/5 · Watched ${f.watches}×`,
-  };
+  function screening(name, items) {
+    return {
+      name, items, art: item => poster(item, true),
+      meta: item => item.works || item.credit,
+    };
+  }
+  const cinema = screening('Movie', films);
+  const series = screening('TV series', shows.map(show => ({ ...show, tv: true })));
+  const directors = screening('Director', filmmakers);
+
+  function sourceLinks(item) {
+    const source = detail.querySelector('#item-source');
+    source.hidden = !item.page;
+    source.replaceChildren();
+    if (!item.page) return;
+    function link(label, url) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.textContent = label;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      source.append(a);
+    }
+    if (item.tv) {
+      link('View on TVmaze ↗', 'https://www.tvmaze.com/shows/' + item.page);
+    } else {
+      link(item.file ? 'Filmography & bio ↗' : 'Film details ↗', 'https://en.wikipedia.org/wiki/' + item.page);
+    }
+    if (item.file) {
+      source.append(document.createElement('br'), 'Photo by ');
+      link(item.photographer, 'https://commons.wikimedia.org/wiki/File:' + item.file.split('/').pop());
+      source.append(' · ');
+      link('CC BY-SA ' + item.license, 'https://creativecommons.org/licenses/by-sa/' + item.license + '/');
+      source.append(' · Cropped for display');
+    }
+  }
+
+  function bookCover(book, index) {
+    const src = book.cover || `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg?default=false`;
+    return `<span class="cover volume-${index}">
+      <b>${book.title}</b> <span>by ${book.author}</span>
+      <img src="${src}" loading="lazy" draggable="false" alt="" referrerpolicy="no-referrer">
+    </span>`;
+  }
   const library = {
     name: 'Bookshelf', items: books,
-    art: (b, i) => `<span class="cover volume-${i}"><b>${b.title}</b><i></i>${b.author}</span>`,
-    meta: b => `${b.author} · ${b.progress ? b.progress + '% read' : 'Finished'}`,
+    art: bookCover,
+    meta: book => book.author,
   };
-  const board = {
-    name: 'Nerd corner', items: souvenirs,
-    art: (s, i) => `<span class="souvenir piece-${i}">${[
-      '<b>ADMIT ONE</b>Screen 03 · G12<i></i>',
-      '<i></i><b>POCKET QUEST</b>',
-      '<b>Ink &amp; Echo</b><i></i>Vol. 01',
-      '<i>“Cut on<br>motion.”</i>',
-    ][i]}</span>`,
-    meta: s => s.kind,
-  };
-  const diary = {
-    name: 'Diary', items: photos,
-    art: (p, i) => `<span class="print">${scene(i + 6)}<b>${p.title}</b></span>`,
-    meta: p => p.kind,
-  };
-
   const detail = document.querySelector('#keepsake');
   const itemArt = detail.querySelector('#item-art');
+  const itemControls = detail.querySelector('.item-controls');
+  // Leave the printed title in place if a remote image is unavailable.
+  for (const area of [find('#posters'), find('#books'), itemArt]) {
+    area.addEventListener('error', event => {
+      if (event.target.matches('.poster img, .cover img')) event.target.remove();
+    }, true);
+  }
   let collection, position;
   function openItem(group, index) {
     stopPreview();
     collection = group;
     position = wrap(index, group.items);
     const item = group.items[position];
-    detail.querySelector('#item-type').textContent = group.name + ' · Sample';
+    const label = [group.name, group === library ? 'Completed' : item.year, item.genre];
+    detail.querySelector('#item-type').textContent = label.filter(Boolean).join(' · ');
     detail.querySelector('#item-title').textContent = item.title;
     detail.querySelector('#item-meta').textContent = group.meta(item);
     detail.querySelector('#item-note').textContent = item.note;
+    sourceLinks(item);
+    itemControls.hidden = group.items.length === 1;
     detail.querySelector('#item-count').textContent = (position + 1) + ' / ' + group.items.length;
     itemArt.innerHTML = group.art(item, position);
     if (!detail.open) detail.showModal();
-    if (!detail.querySelector('.item-controls').contains(document.activeElement)) detail.scrollTop = 0;
+    if (!itemControls.contains(document.activeElement)) detail.scrollTop = 0;
     if (!reduced.matches && window.gsap) {
       gsap.from(itemArt.firstChild, {
         rotationY: group === library ? -83 : 0, transformPerspective: 800,
-        scale: group === cinema ? 0.86 : 1, opacity: 0, duration: 0.42, ease: 'power2.out',
+        scale: item.page ? 0.94 : 1, opacity: 0, duration: 0.42, ease: 'power2.out',
       });
     }
   }
   detail.querySelector('.item-controls button:first-child').onclick = () => openItem(collection, position - 1);
   detail.querySelector('.item-controls button:last-child').onclick = () => openItem(collection, position + 1);
   detail.onkeydown = event => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    if (!itemControls.hidden && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
       event.preventDefault();
       openItem(collection, position + (event.key === 'ArrowRight' ? 1 : -1));
     }
@@ -309,34 +426,47 @@
     }, true);
   }
   swipe(stage, changeRecord);
-  swipe(itemArt, step => openItem(collection, position + step));
-
-  const currentBook = books.findIndex(b => b.progress);
-  const now = [
-    ['Watching', cinema, 3], ['Reading', library, currentBook],
-    ['Playing', board, 1], ['Learning', board, 3], ['Collecting', board, 0],
-  ];
-  for (const [label, group, index] of now) {
-    const row = document.createElement('div');
-    const title = group.items[index].title;
-    row.innerHTML = `<dt>${label}</dt><dd></dd>`;
-    const link = button(row.lastChild, () => openItem(group, index));
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.textContent = title;
-    find('.currently dl').append(row);
-  }
+  swipe(itemArt, step => {
+    if (!itemControls.hidden) openItem(collection, position + step);
+  });
 
   function populate(parent, group, render = group.art) {
     return group.items.map((item, i) => {
       const tile = button(parent, () => openItem(group, i));
       tile.setAttribute('aria-haspopup', 'dialog');
       tile.innerHTML = render(item, i);
-      if (group === board) tile.setAttribute('aria-description', item.title);
       return tile;
     });
   }
   const rail = find('#posters');
-  const posters = populate(rail, cinema);
+  const reels = [cinema, series, directors];
+  const selectors = find('.cinema-picker').querySelectorAll('button');
+  const reelControls = find('.reel-controls');
+  let posters;
+  function syncReelControls() {
+    reelControls.hidden = rail.scrollWidth <= rail.clientWidth + 1;
+  }
+  function selectReel(index) {
+    selectors.forEach((selector, i) => selector.setAttribute('aria-pressed', i === index));
+    const group = reels[index];
+    rail.setAttribute('aria-label', 'Favourite ' + selectors[index].textContent);
+    rail.classList.toggle('directors', group === directors);
+    rail.replaceChildren();
+    posters = populate(rail, group, item => `${poster(item)}
+      <span class="poster-caption"><strong>${item.title}</strong><small>${item.year || '↗'}</small></span>`);
+    rail.scrollLeft = 0;
+    syncReelControls();
+    if (!root.hidden && !reduced.matches && window.gsap) {
+      gsap.from(posters, { opacity: 0, y: 10, duration: 0.36, stagger: 0.045, ease: 'power2.out', clearProps: 'opacity,transform' });
+    }
+  }
+  selectors.forEach((selector, index) => {
+    selector.onclick = () => {
+      if (selector.getAttribute('aria-pressed') === 'false') selectReel(index);
+    };
+  });
+  selectReel(0);
+  new ResizeObserver(syncReelControls).observe(rail);
   function moveRail(direction) {
     const step = posters[1].offsetLeft - posters[0].offsetLeft;
     const end = rail.scrollWidth - rail.clientWidth;
@@ -355,79 +485,55 @@
     }
   };
 
-  populate(find('.shelf'), library, (book, i) =>
-    `<span class="spine volume-${i}">${book.title}${book.progress ? '<i></i>' : ''}</span>`);
-  const reading = find('.reading');
-  reading.textContent = `Reading ${books[currentBook].title} · ${books[currentBook].progress}%`;
-  reading.onclick = () => openItem(library, currentBook);
-  populate(find('.souvenirs'), board);
-  let fact = 0;
-  find('.trivia').textContent = facts[fact];
-  find('.shuffle').onclick = () => {
-    fact = (fact + 1 + Math.floor(Math.random() * (facts.length - 1))) % facts.length;
-    find('.trivia').textContent = facts[fact];
-  };
+  const shelf = find('#books');
+  const volumes = populate(shelf, library, (book, i) =>
+    `<span class="spine volume-${i}"><span>${book.title}</span></span>${bookCover(book, i)}`);
+  const bookViews = find('.book-views').querySelectorAll('button');
+  bookViews.forEach((view, index) => {
+    view.onclick = () => {
+      if (view.getAttribute('aria-pressed') === 'true') return;
+      bookViews.forEach(option => option.setAttribute('aria-pressed', option === view));
+      shelf.classList.toggle('show-covers', index === 1);
+      if (!reduced.matches && window.gsap) {
+        gsap.fromTo(volumes, { opacity: 0, y: 8 }, {
+          opacity: 1, y: 0, duration: 0.32, stagger: 0.035, overwrite: true, clearProps: 'opacity,transform',
+        });
+      }
+    };
+  });
 
   // Use native touch scrolling on the poster rail. A drag must never open the detail dialog.
-  function enableDrag(target, move, mouseOnly = false) {
+  function enablePosterDrag(rail) {
     let start, dragged;
-    target.onpointerdown = event => {
-      if (!event.isPrimary || event.button !== 0 || (mouseOnly && event.pointerType !== 'mouse')) return;
+    rail.onpointerdown = event => {
+      if (!event.isPrimary || event.button !== 0 || event.pointerType !== 'mouse') return;
       start = event;
       dragged = false;
     };
-    target.onpointermove = event => {
+    rail.onpointermove = event => {
       if (start?.pointerId !== event.pointerId) return;
       const dx = event.clientX - start.clientX;
       const dy = event.clientY - start.clientY;
       if (!dragged && Math.hypot(dx, dy) < 6) return;
       if (!dragged) {
-        target.setPointerCapture(event.pointerId);
-        target.classList.add('dragging');
+        rail.setPointerCapture(event.pointerId);
+        rail.classList.add('dragging');
         dragged = true;
       }
-      move(dx, dy);
+      rail.scrollLeft -= dx;
       start = event;
     };
-    target.onpointerup = target.onpointercancel = () => {
-      target.classList.remove('dragging');
+    rail.onpointerup = rail.onpointercancel = () => {
+      rail.classList.remove('dragging');
       start = null;
     };
-    target.addEventListener('click', event => {
+    rail.addEventListener('click', event => {
       if (event.detail && dragged) event.stopImmediatePropagation();
       dragged = false;
     }, true);
   }
-  enableDrag(rail, dx => { rail.scrollLeft -= dx; }, true);
+  enablePosterDrag(rail);
 
-  const desk = find('.prints');
-  const prints = populate(desk, diary);
-  function raise(print) {
-    prints.forEach(el => el.classList.toggle('on-top', el === print));
-  }
-  function reset() {
-    prints.forEach(print => print.removeAttribute('style'));
-    raise(prints[1]);
-  }
-  const clamp = (n, max) => Math.max(0, Math.min(n, max));
-  prints.forEach(print => {
-    print.onfocus = () => raise(print);
-    function move(dx, dy) {
-      raise(print);
-      print.style.left = clamp(print.offsetLeft + dx, desk.clientWidth - print.offsetWidth) + 'px';
-      print.style.top = clamp(print.offsetTop + dy, desk.clientHeight - print.offsetHeight) + 'px';
-    }
-    enableDrag(print, move);
-    print.onkeydown = event => {
-      const delta = { ArrowUp: [0, -12], ArrowDown: [0, 12], ArrowLeft: [-12, 0], ArrowRight: [12, 0] };
-      if (delta[event.key]) {
-        event.preventDefault();
-        move(...delta[event.key]);
-      }
-    };
-  });
-  find('#reset-prints').onclick = reset;
-  new ResizeObserver(reset).observe(desk);
   root.hidden = false;
   document.querySelector('.personal-link').hidden = false;
 })();

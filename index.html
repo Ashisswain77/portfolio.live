@@ -9,7 +9,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f0dfc1'/%3E%3Cpath fill='%231f3123' fill-rule='evenodd' d='M5 29 11 3h10l6 26h-7l-.8-5h-6.4l-.8 5zm8.5-10h5L16 8z'/%3E%3C/svg%3E"
     />
-    <link rel="preload" href="assets/swain-display.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="assets/instrument.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="off-clock.css" />
@@ -37,7 +37,7 @@
           <h1 id="title"><span>Ashis</span> <span>Swain</span></h1>
           <p class="role">
             Full-stack <em>Developer</em>
-            <small>Web Engineering &amp; Digital Products</small>
+            <small>Web Engineering &amp; Programming</small>
           </p>
           <div class="portrait">
             <img
@@ -49,10 +49,7 @@
               fetchpriority="high"
             />
           </div>
-          <div class="byline">
-            <p>I build web apps for listening to text, tracking spending and tailoring résumés.</p>
-            <a href="#work">View work <span aria-hidden="true">↓</span></a>
-          </div>
+          <p class="byline">“I love to code and build things. It’s what keeps me going.”</p>
         </div>
       </section>
       <section id="work" aria-labelledby="work-title">
@@ -187,44 +184,34 @@
               </div>
             </div>
           </div>
-          <div class="currently">
-            <div class="off-heading">
-              <h4>Currently</h4>
-              <p>Sample collection · Personal picks coming soon</p>
-            </div>
-            <dl></dl>
-          </div>
 
-          <div class="cinema">
-            <div class="row-title">
-              <h4>Cinema I swear by</h4>
+          <div id="cinema" class="cinema" role="region" aria-labelledby="cinema-title">
+            <div class="cinema-heading">
+              <div>
+                <h4 id="cinema-title">Cinema I <em>swear by</em></h4>
+                <p>Thriller · Sci-fi · Horror · Mystery/Crime</p>
+              </div>
+              <div class="cinema-picker" role="group" aria-label="Browse favourites">
+                <button type="button" aria-pressed="true" aria-controls="posters">Movies</button>
+                <button type="button" aria-pressed="false" aria-controls="posters">TV series</button>
+                <button type="button" aria-pressed="false" aria-controls="posters">Directors</button>
+              </div>
               <div class="reel-controls">
-                <button type="button" aria-label="Previous poster" aria-controls="posters">←</button>
-                <button type="button" aria-label="Next poster" aria-controls="posters">→</button>
+                <button type="button" aria-label="Scroll collection left" aria-controls="posters">←</button>
+                <button type="button" aria-label="Scroll collection right" aria-controls="posters">→</button>
               </div>
             </div>
-            <div id="posters" role="group" aria-label="Film and TV reviews"></div>
+            <div id="posters" role="group" aria-label="Favourite movies"></div>
           </div>
 
-          <div class="library">
-            <h4>My bookshelf</h4>
-            <div class="shelf" role="group" aria-label="Open a book"></div>
-            <button type="button" class="reading" aria-haspopup="dialog"></button>
-          </div>
-          <div class="nerd">
-            <h4>Nerd corner</h4>
-            <div class="souvenirs" role="group" aria-label="Explore the collection"></div>
-            <button type="button" class="shuffle">Random nerd fact <span aria-hidden="true">↻</span></button>
-            <p class="trivia" aria-live="polite"></p>
-          </div>
-
-          <div class="diary">
-            <div class="row-title">
-              <h4>Photo diary</h4>
-              <button type="button" id="reset-prints">Reset prints</button>
+          <div class="library" id="bookshelf" role="region" aria-labelledby="bookshelf-title">
+            <h4 id="bookshelf-title">My <em>bookshelf</em></h4>
+            <p>These books helped me become a better person.</p>
+            <div class="book-views" role="group" aria-label="Bookshelf view">
+              <button type="button" aria-controls="books" aria-pressed="true">Spines</button>
+              <button type="button" aria-controls="books" aria-pressed="false">Covers</button>
             </div>
-            <p id="print-tip">Open a print to read its caption. Drag or use arrow keys to rearrange.</p>
-            <div class="prints" role="group" aria-label="Sample prints" aria-describedby="print-tip"></div>
+            <div id="books" class="shelf" role="group" aria-label="Completed books"></div>
           </div>
         </div>
       </section>
@@ -239,69 +226,39 @@
         <!-- Add or reorder moments here, oldest first. Keep the present entry last. -->
         <ol class="timeline" role="list">
           <li>
-            <small>Apr 2015</small>
+            <small>Early years</small>
             <h3>DAV Public School</h3>
-            <p>I attended DAV Public School from April 2015 to August 2020. Python was one of the skills I picked up there.</p>
+            <p>I started at DAV in pre-primary and stayed through Class 5. I left for family reasons, but most of my earliest school memories are from my time there.</p>
           </li>
           <li>
-            <small>Apr 2020</small>
-            <h3>Secondary school certificate</h3>
-            <p>I completed my SSC at Guidance English Medium School, where I studied from March 2019 to April 2020.</p>
+            <small>6th–12th</small>
+            <h3>Guidance English Medium School</h3>
+            <p>I joined Guidance in Class 6, earned my Secondary School Certificate after the Class 10 board exams, and completed Class 12 there before heading to college.</p>
           </li>
           <li>
             <small>2022</small>
             <h3>Starting at Silicon University</h3>
-            <p>I began my B.Tech in Computer Science in Bhubaneswar, with a focus on mathematics and statistics.</p>
+            <p>My JEE Main rank earned me a place in Silicon University’s B.Tech programme in Computer Science. Outside the classroom, I explored sports and event management.</p>
           </li>
           <li>
             <small>2024</small>
-            <h3>Google Cloud Arcade</h3>
-            <p>I reached the Premium Plus milestone in Season 2 of Google Cloud Arcade by working through cloud computing challenges.</p>
+            <h3>Worked on Building Personal Projects</h3>
+            <p>I learned the MERN stack and built side projects for my résumé. Each project gave me more practice writing code and taught me how the parts of a website fit together.</p>
           </li>
           <li>
             <small>Internship</small>
             <h3>Viden EduTech</h3>
-            <p>I migrated a health insurance platform to React, Next.js and TypeScript during my frontend internship. The work included rendering pages on the server.</p>
+            <p>I did an internship where I worked on a health insurance platform. I migrated it to React, Next.js and TypeScript and added server-side rendering over 3 months.</p>
           </li>
           <li>
-            <small>Aug 2025</small>
-            <h3>A second look at résumés</h3>
-            <p>I built Resumind to compare a résumé with a specific job description and suggest changes for that role.</p>
-          </li>
-          <li>
-            <small>Jan 2026</small>
-            <h3>Making a tech quiz</h3>
-            <p>I put together quizzes on programming languages and other technical topics using the MERN stack.</p>
-          </li>
-          <li>
-            <small>Mar 2026</small>
-            <h3>ShadowGuard</h3>
-            <p>For my final-year project, I worked on an AWS security tool that ranks risks so people can decide what to fix first.</p>
-          </li>
-          <li>
-            <small>May 2026</small>
-            <h3>SAP certification</h3>
-            <p>I earned the SAP Certified Associate credential in back-end development with ABAP Cloud.</p>
-          </li>
-          <li>
-            <small>2026</small>
+            <small>Aug 2026</small>
             <h3>Graduation</h3>
-            <p>I graduated from Silicon University with a B.Tech in Computer Science.</p>
+            <p>On 22 August 2026, I graduated from Silicon University with a B.Tech in Computer Science and a CGPA of 7.8.</p>
           </li>
           <li>
             <small>Jul 2026</small>
-            <h3>Practicing in Java</h3>
-            <p>I started keeping my NeetCode solutions on GitHub to track my work on data structures and algorithms.</p>
-          </li>
-          <li>
-            <small>Sep 2026</small>
-            <h3>Giving text a voice</h3>
-            <p>With SpeechEngine, I worked on the path from choosing a voice and language to replaying a saved recording.</p>
-          </li>
-          <li>
-            <small>Oct 2026</small>
-            <h3>Following the money</h3>
-            <p>I built SpendWise to show how everyday transactions add up against a monthly budget.</p>
+            <h3>Practicing DSA in JAVA</h3>
+            <p>I started studying data structures and algorithms in my third year of college. I took a break as my coursework intensified, then resumed practising in Java. I now track my progress by sharing my NeetCode solutions on GitHub.</p>
           </li>
           <li aria-current="step">
             <small>Present</small>
@@ -417,6 +374,7 @@
           <h2 id="item-title"></h2>
           <p id="item-meta"></p>
           <p id="item-note"></p>
+            <p id="item-source" hidden></p>
         </div>
       </div>
       <div class="item-controls">
