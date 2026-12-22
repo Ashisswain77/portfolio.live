@@ -480,11 +480,6 @@ document.addEventListener('visibilitychange', updateFooterClock);
 
 if (window.gsap) {
   gsap.matchMedia().add(motion.media, context => {
-    const entrance = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'opacity,transform' } });
-    entrance
-      .from('.portrait', { opacity: 0, y: 10, duration: 0.65 })
-      .from('#title span', { yPercent: 8, opacity: 0, duration: 0.7, stagger: 0.06 }, 0.08)
-      .from('.role, .byline', { opacity: 0, duration: 0.45 }, 0.2);
     context.add('reveal', target => {
       if (target.matches('.timeline li')) {
         const index = moments.indexOf(target);
