@@ -88,18 +88,25 @@
               <img src="assets/work-speech.jpg" alt="SpeechEngine text-to-speech landing page" />
             </span>
           </button>
-          <button class="project-card spend" aria-label="Show SpendWise">
+          <button class="project-card spend" aria-label="Show SpendWise" inert>
             <img class="project-cover" src="assets/spend.svg" alt="" />
             <span class="project-window">
               <span>02 / SpendWise</span>
               <img src="assets/work-spend.jpg" alt="SpendWise budgeting homepage" />
             </span>
           </button>
-          <button class="project-card resume" aria-label="Open Resumind case study" aria-haspopup="dialog">
+          <button class="project-card resume" aria-label="Show Resumind">
             <img class="project-cover" src="assets/resume.svg" alt="" />
             <span class="project-window">
               <span>03 / Resumind</span>
               <img src="assets/work-resumind.svg" alt="Illustrated cover for the Resumind résumé review tool" />
+            </span>
+          </button>
+          <button class="project-card shadowguard" aria-label="Open ShadowGuard AI case study" aria-haspopup="dialog">
+            <img class="project-cover" src="assets/shadowguard.svg" alt="" />
+            <span class="project-window">
+              <span>04 / ShadowGuard AI</span>
+              <img src="assets/work-shadowguard.jpg" alt="ShadowGuard landing page with a radar showing resources across AWS, Azure and Google Cloud" />
             </span>
           </button>
         </div>
@@ -115,7 +122,8 @@
             <template id="project-caption">
               <div class="project-info">
                 <button class="project-link" aria-haspopup="dialog">
-                  <span class="project-title"></span><span class="out" aria-hidden="true">↗</span>
+                  <span class="project-title"></span>
+                  <span class="project-kind">/ <span class="project-category"></span><span class="out" aria-hidden="true">↗</span></span>
                 </button>
                 <p></p>
                 <div class="project-resources">

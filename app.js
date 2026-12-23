@@ -37,30 +37,50 @@ const projects = [
     live: 'https://ai-resume-analyzer-mocha.vercel.app/',
     github: 'https://github.com/Ashisswain77/AI-Resume-Analyzer',
   },
+  {
+    title: 'ShadowGuard AI',
+    category: 'Cloud security',
+    subtitle: 'Cloud Security Risk Analysis & Remediation System',
+    description: 'Find misconfigurations across AWS, Azure and Google Cloud, rank risks and review suggested fixes.',
+    stack: 'React, Node.js, Express, Python and FastAPI',
+    challenge: 'How can a team compare findings across three cloud providers and decide what to fix first?',
+    learning: 'ShadowGuard weighs network exposure, asset sensitivity, configuration weaknesses and credential age. Pairing each score with a suggested CLI or Terraform fix helps teams act on the findings.',
+    live: 'https://cloud-security-risk-analysis.vercel.app/',
+    github: null,
+  },
 ].map((project, index) => ({
   ...project,
   image: cards[index].querySelector('.project-window img'),
 }));
+
+function setProjectLinks(container, project) {
+  container.querySelector('.live-site').href = project.live;
+  const source = container.querySelector('.source-code');
+  if (project.github) {
+    source.href = project.github;
+  } else {
+    const note = document.createElement('span');
+    note.className = 'private-repo';
+    note.textContent = 'Private repository';
+    source.replaceWith(note);
+  }
+}
 
 function openCase(project) {
   const detail = one('#detail');
   detail.innerHTML = `
     <small>Case study</small>
     <h2 id="case-title">${project.title}</h2>
+    ${project.subtitle ? `<p class="case-subtitle">${project.subtitle}</p>` : ''}
     <img alt="${project.image.alt}" src="${project.image.src}">
     <h3>Stack</h3><p>${project.stack}</p>
     <h3>Challenges</h3><p>${project.challenge}</p>
     <h3>Learnings</h3><p>${project.learning}</p>
-    <div class="links"></div>`;
-  for (const [text, url] of [
-    ['Live site', project.live],
-    ['GitHub', project.github],
-  ]) {
-    const item = document.createElement('a');
-    item.href = url;
-    item.textContent = text + ' ↗';
-    detail.querySelector('.links').append(item);
-  }
+    <div class="links">
+      <a class="live-site">Live site ↗</a>
+      <a class="source-code">GitHub ↗</a>
+    </div>`;
+  setProjectLinks(detail, project);
   dialog.showModal();
   dialog.scrollTop = 0;
   if (animate()) {
@@ -85,13 +105,12 @@ else one('.drag-hint').remove();
 // Overlay captions in one grid cell so the links and arrows stay put during a crossfade.
 const captions = projects.map((project, index) => {
   const info = one('#project-caption').content.firstElementChild.cloneNode(true);
-  info.querySelector('.project-title').textContent =
-    number(index) + ' — ' + project.title + ' / ' + project.category;
+  info.querySelector('.project-title').textContent = number(index) + ' — ' + project.title;
+  info.querySelector('.project-category').textContent = project.category;
   info.querySelector('.project-link').onclick = () => openCase(project);
   info.querySelector('p').textContent = project.description;
   info.querySelector('.project-stack').textContent = '{' + project.stack.replace(' and ', ', ') + '}';
-  info.querySelector('.live-site').href = project.live;
-  info.querySelector('.source-code').href = project.github;
+  setProjectLinks(info, project);
   one('.project-captions').append(info);
   cards[index].onclick = () => index === active ? openCase(project) : selectProject(index);
   return info;
@@ -101,6 +120,7 @@ function describeProject() {
   cards.forEach((card, index) => {
     const front = index === active;
     const name = number(index) + ' / ' + projects[index].title;
+    card.inert = slotFor(index) === null;
     card.setAttribute('aria-label', front ? 'Open ' + name + ' case study' : 'Show ' + name);
     card.setAttribute('aria-haspopup', front ? 'dialog' : 'false');
     captions[index].inert = !front;
@@ -108,12 +128,23 @@ function describeProject() {
   one('.controls span').textContent = number(active) + ' / ' + number(count - 1);
 }
 
+// Only the current project and its two immediate neighbours belong in the fan.
+function slotFor(index) {
+  const offset = (index - active + count) % count;
+  if (offset === 0) return 0;
+  if (offset === 1) return -1;
+  if (offset === count - 1) return 1;
+  return null;
+}
+
 function positionFor(index) {
-  const slot = index === active ? 0 : index === (active + 1) % count ? -1 : 1;
+  const slot = slotFor(index);
+  const side = slot ?? 0;
   return {
-    '--slot': slot, '--open': slot ? 0 : 1,
-    x: 0, y: 0, yPercent: slot ? 10 : 0,
-    rotation: slot * 8, rotationY: 0, scale: slot ? .9 : 1,
+    '--slot': side, '--open': slot === 0 ? 1 : 0,
+    opacity: slot === null ? 0 : 1,
+    x: 0, y: 0, yPercent: side ? 10 : 0,
+    rotation: side * 8, rotationY: 0, scale: slot === null ? .75 : side ? .9 : 1,
   };
 }
 
@@ -127,6 +158,7 @@ function placeDeck() {
     else {
       card.style.setProperty('--slot', pose['--slot']);
       card.style.setProperty('--open', pose['--open']);
+      card.style.opacity = pose.opacity;
       card.style.transform = 'translateY(' + pose.yPercent + '%) rotate(' + pose.rotation + 'deg) scale(' + pose.scale + ')';
     }
   });
